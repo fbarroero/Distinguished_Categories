@@ -10,9 +10,12 @@ public import DistinguishedCategories.Conjectures
 public import DistinguishedCategories.FiberDimension
 public import DistinguishedCategories.FiniteFibers
 public import DistinguishedCategories.MordellLang
+public import DistinguishedCategories.MordellLangTransfer
 public import DistinguishedCategories.Optimal
 public import DistinguishedCategories.OptimalDescent
+public import DistinguishedCategories.SigmaFiniteness
 public import DistinguishedCategories.SigmaFunctoriality
+public import DistinguishedCategories.SigmaLift
 public import DistinguishedCategories.SigmaOptimal
 public import DistinguishedCategories.SigmaOrbit
 public import DistinguishedCategories.SigmaProduct
@@ -28,5 +31,5 @@ public import DistinguishedCategories.ZeroDefect
 # Distinguished categories
 
 Import this module to use the whole library, including the axioms, the Zilber–Pink results and
-the theory of Σ-orbits.
+the results on Σ-orbits and Mordell–Lang.
 -/

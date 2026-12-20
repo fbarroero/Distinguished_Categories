@@ -74,12 +74,16 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [MordellLang](DistinguishedCategories/MordellLang.lean) | Weak and strong Mordell–Lang, the implication from strong to weak, and equivalence under the density hypothesis and (A5) (Definitions 7.1–7.2 and Lemma 7.3 of the second paper). |
 | [SliceDefect](DistinguishedCategories/SliceDefect.lean) | Characterization of Σ-special subvarieties by defect on a slice, and the implication from Zilber–Pink on a product to strong Mordell–Lang (Theorem 7.4). |
 | [SigmaOptimal](DistinguishedCategories/SigmaOptimal.lean) | Σ-subvarieties, Σ-atypicality and Σ-optimality, the defect identity and optimality of maximal Σ-atypical subvarieties (Definitions 7.5 and 7.7, Proposition 7.6 and Remark 7.8). |
+| [SigmaLift](DistinguishedCategories/SigmaLift.lean), [SigmaFiniteness](DistinguishedCategories/SigmaFiniteness.lean) | Lift Σ-optimal subvarieties, prove their finiteness and the equivalent finite cover statement, and deduce strong Mordell–Lang (Theorems 7.9–7.10 and Corollary 7.11). |
+| [WeakFiniteness](DistinguishedCategories/WeakFiniteness.lean), [MordellLangTransfer](DistinguishedCategories/MordellLangTransfer.lean) | Choose surjective parameter maps and transfer strong Mordell–Lang along the two maps of a family (Lemmas 7.12–7.13). |
 
 Theorem 10.7 is available as `transfer` for a class of objects and as `transfer_univ` for all objects of a very distinguished category. They package both conclusions as `Transfers.zp` and `Transfers.finite`. Use `Transfers.finite_of_lower_bounds` to omit the hypothesis on a preceding bound when the dimension or defect bound is zero.
 
 Theorem 12.4 is available as `zilber_iff_pink` for fixed bounds and as `zilberConjecture_iff_pinkConjecture` for all bounds. These prove equivalence of the conjectures. Both formulations remain propositions to be established in individual categories. The locus in Pink's formulation uses an integer codimension bound so that a subvariety of defect zero gives the empty locus.
 
 For the second paper, `sigmaOrbit F x Z` is the set of points of `Z` in the orbit of `x`. The two predicates `IsSigmaSpecial F (sigmaOrbit F x) S` and `IsSigmaPointSpecial F (sigmaOrbit F x Z) S` distinguish a presentation by a fiber over an orbit point from the presence of an orbit point in a weakly special subvariety. Under (A5), the latter implies the former. The weaker hypothesis in Remark 5.9 is available as `HasFinitePresentations F`.
+
+The main result of Section 7 of the second paper is `finite_sigmaOptimal`. It uses weak Mordell–Lang on a class of objects satisfying `WeakFinitenessOn`. The theorem `finite_sigmaOptimal_iff_cover` relates this conclusion to the finite cover of Theorem 7.10. For a single object satisfying strong Mordell–Lang in every dimension, `SML.finite_sigmaOptimal` gives the finiteness conclusion under (A5).
 
 ### How the axioms are represented
 
@@ -91,11 +95,11 @@ For the second paper, `sigmaOrbit F x Z` is the set of points of `Z` in the orbi
 
 Subvarieties are represented by closed irreducible subsets of the underlying scheme. `Point F X` uses closed points, which Mathlib identifies with rational points via `AlgebraicGeometry.pointEquivClosedPoint`.
 
-### Remaining work
+### Scope and limitations
 
 The library works in characteristic zero throughout the theory of distinguished categories. The proof of Theorem 7.3(2) uses this assumption for generic smoothness. The positive characteristic version of that supporting result is outside the current scope.
 
-Corollary 10.9 concerns a concrete family of Shimura varieties and is outside the present scope.
+The formalization skips concrete examples and arithmetic applications, including Corollary 10.9 of the first paper and Sections 4, 6 and 8 of the second paper.
 
 ## Development
 

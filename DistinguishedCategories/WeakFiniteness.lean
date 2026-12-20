@@ -63,15 +63,17 @@ variable [IsAlgClosed K] [CharZero K] [HasBinaryProducts C] [HasTerminal C] [IsD
 
 /-- A single factorization in (A4) works simultaneously for every parameter
 and every component of a family. -/
-lemma FiberFamily.refine (A : FiberFamily X) (hf : HasFiniteFibers (F.map A.projection).left) :
+lemma FiberFamily.refine_surjective (A : FiberFamily X)
+    (hf : HasFiniteFibers (F.map A.projection).left) :
     ∃ B : FiberFamily X, HasFiniteFibers (F.map B.projection).left ∧
+      Surjective (F.map B.index).left ∧
       HasIrreducibleFibersOfConstantDimension (F.map B.index).left ∧
       ∀ (z : Point F A.parameter) (S : Set (F.obj X).left), IsComponent S (A.member F z) →
         ∃ t : Point F B.parameter, B.member F t = S := by
-  obtain ⟨W, T, p, q, r, comm, hp, hs, hr, _, hq⟩ :=
+  obtain ⟨W, T, p, q, r, comm, hp, hs, hr, hqsurj, hq⟩ :=
     IsDistinguished.factorization (F := F) A.index
   let B : FiberFamily X := ⟨W, T, p ≫ A.projection, q⟩
-  refine ⟨B, ?_, hq, fun z S hc => ?_⟩
+  refine ⟨B, ?_, hqsurj, hq, fun z S hc => ?_⟩
   · change HasFiniteFibers (F.map (p ≫ A.projection)).left
     rw [F.map_comp, Over.comp_left]
     exact hf.comp (F.map p).left.finite_preimage_singleton
@@ -98,8 +100,31 @@ lemma FiberFamily.refine (A : FiberFamily X) (hf : HasFiniteFibers (F.map A.proj
     exact ⟨(F.map p).left a, (eq a).symm.trans ((congrArg (F.map r).left ha).trans hw),
       (map_comp_apply ..).symm⟩
 
-/-- Under (A5) the families can be chosen with irreducible fibers of constant
+lemma FiberFamily.refine (A : FiberFamily X) (hf : HasFiniteFibers (F.map A.projection).left) :
+    ∃ B : FiberFamily X, HasFiniteFibers (F.map B.projection).left ∧
+      HasIrreducibleFibersOfConstantDimension (F.map B.index).left ∧
+      ∀ (z : Point F A.parameter) (S : Set (F.obj X).left), IsComponent S (A.member F z) →
+        ∃ t : Point F B.parameter, B.member F t = S := by
+  obtain ⟨B, hb, _, hd, he⟩ := A.refine_surjective F hf
+  exact ⟨B, hb, hd, he⟩
+
+/-- Lemma 7.12 of the second paper. The parameter maps can be taken surjective.
+Under (A5) the families can be chosen with irreducible fibers of constant
 dimension. Each weakly special closure is then an entire member. -/
+theorem WeakFiniteness.surjective_families [WeakFiniteness F] {V : Set (F.obj X).left}
+    (hv : IsSubvariety V) :
+    ∃ (n : ℕ) (B : Fin n → FiberFamily X),
+      (∀ i, HasFiniteFibers (F.map (B i).projection).left) ∧
+      (∀ i, Surjective (F.map (B i).index).left) ∧
+      (∀ i, HasIrreducibleFibersOfConstantDimension (F.map (B i).index).left) ∧
+      ∀ W, IsWeaklyOptimal F W V → ∃ i, ∃ z : Point F (B i).parameter,
+        (B i).member F z = weaklySpecialClosure F W := by
+  obtain ⟨n, A, ha, hc⟩ := WeakFiniteness.families (F := F) hv
+  choose B hb hs hd he using fun i => (A i).refine_surjective F (ha i)
+  refine ⟨n, B, hb, hs, hd, fun W hw => ?_⟩
+  obtain ⟨i, z, hz⟩ := hc W hw
+  exact ⟨i, he i z _ hz⟩
+
 theorem WeakFiniteness.refined_families [WeakFiniteness F] {V : Set (F.obj X).left}
     (hv : IsSubvariety V) :
     ∃ (n : ℕ) (B : Fin n → FiberFamily X),
@@ -107,10 +132,7 @@ theorem WeakFiniteness.refined_families [WeakFiniteness F] {V : Set (F.obj X).le
       (∀ i, HasIrreducibleFibersOfConstantDimension (F.map (B i).index).left) ∧
       ∀ W, IsWeaklyOptimal F W V → ∃ i, ∃ z : Point F (B i).parameter,
         (B i).member F z = weaklySpecialClosure F W := by
-  obtain ⟨n, A, ha, hc⟩ := WeakFiniteness.families (F := F) hv
-  choose B hb hd he using fun i => (A i).refine F (ha i)
-  refine ⟨n, B, hb, hd, fun W hw => ?_⟩
-  obtain ⟨i, z, hz⟩ := hc W hw
-  exact ⟨i, he i z _ hz⟩
+  obtain ⟨n, B, hb, _, hd, he⟩ := WeakFiniteness.surjective_families (F := F) hv
+  exact ⟨n, B, hb, hd, he⟩
 
 end DistinguishedCategories

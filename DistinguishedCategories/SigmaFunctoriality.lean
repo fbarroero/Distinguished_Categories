@@ -43,26 +43,32 @@ theorem IsSigmaPointSpecial.image (h : IsSigmaPointSpecial F (sigmaOrbit F x Y) 
   obtain ⟨hs, y, hy, hym⟩ := h
   exact ⟨hs.image f, _, mapPoint_mem_sigmaOrbit hy f, y.val, hym, rfl⟩
 
-/-- Proposition 5.11(3). All components of the inverse image are Σ-special. -/
-theorem IsSigmaSpecial.preimage_component (h : IsSigmaSpecial F (sigmaOrbit F x) T)
-    (f : Y ⟶ Z) (hc : IsComponent S ((F.map f).left ⁻¹' T)) :
-    IsSigmaSpecial F (sigmaOrbit F x) S := by
-  have hs := (h.isWeaklySpecial.preimage_component f hc).1
+/-- A point over a Σ-special subvariety lies on a Σ-special piece of its inverse image. -/
+lemma IsSigmaSpecial.preimage_through (h : IsSigmaSpecial F (sigmaOrbit F x) T)
+    (f : Y ⟶ Z) {y} (hy : (F.map f).left y ∈ T) :
+    ∃ U, IsSigmaSpecial F (sigmaOrbit F x) U ∧ y ∈ U ∧ U ⊆ (F.map f).left ⁻¹' T := by
   obtain ⟨A, a, ha, rfl⟩ := h.presentation
-  have hg := hs.isIrreducible.isGenericPoint_genericPoint hs.isClosed
-  obtain ⟨v, hv, he⟩ := hc.1.2 hg.mem
+  obtain ⟨v, hv, he⟩ := hy
   obtain ⟨W, p, q, w, hp, hq, eq⟩ := exists_span F f A.projection _ v he.symm
   obtain ⟨B, b, hb, hi, hm, hsub⟩ := sigma_piece_through p (q ≫ A.index) ha
     ⟨w, by rw [Set.mem_preimage, map_comp_apply, hq]; exact hv, hp⟩
-  have hle := (hg.mem_closed_set_iff (isClosed_fiberImage F B.projection B.index b)).mp hm
   have hle' : B.member F b ⊆ (F.map f).left ⁻¹' A.member F a := by
     intro t ht
     obtain ⟨s, hsq, rfl⟩ := hsub ht
     refine ⟨(F.map q).left s, ?_, ?_⟩
     · rw [Set.mem_preimage, ← map_comp_apply]; exact hsq
     · rw [← map_comp_apply, ← map_comp_apply, eq]
-  exact IsSigmaSpecial.of_image B.projection B.index hb hs.isIrreducible
-    (Set.Subset.antisymm (hc.2 ⟨hi, hle'⟩ hle) hle)
+  exact ⟨_, IsSigmaSpecial.of_image B.projection B.index hb hi rfl, hm, hle'⟩
+
+/-- Proposition 5.11(3). All components of the inverse image are Σ-special. -/
+theorem IsSigmaSpecial.preimage_component (h : IsSigmaSpecial F (sigmaOrbit F x) T)
+    (f : Y ⟶ Z) (hc : IsComponent S ((F.map f).left ⁻¹' T)) :
+    IsSigmaSpecial F (sigmaOrbit F x) S := by
+  have hs := (h.isWeaklySpecial.preimage_component f hc).1
+  have hg := hs.isIrreducible.isGenericPoint_genericPoint hs.isClosed
+  obtain ⟨U, hu, hm, hsub⟩ := h.preimage_through f (hc.1.2 hg.mem)
+  have he := (hg.mem_closed_set_iff hu.isWeaklySpecial.1.isClosed).mp hm
+  rwa [Set.Subset.antisymm he (hc.2 ⟨hu.isWeaklySpecial.1.isIrreducible, hsub⟩ he)]
 
 /-- Proposition 5.11(3). An equal-dimensional component maps onto the
 point-special target when the map has finite fibers. -/
