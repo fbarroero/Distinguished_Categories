@@ -1,6 +1,8 @@
 # Distinguished categories
 
-This Lean 4 project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in two papers.
+Lean 4 formalization by **Fabrizio Barroero**.
+
+This project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in the following papers.
 
 1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–12.
 2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
@@ -96,4 +98,4 @@ GitHub Actions checks the build on pushes and pull requests. To publish API docu
 
 ## License
 
-[Apache License 2.0](LICENSE).
+Copyright © 2026 Fabrizio Barroero. Licensed under the [Apache License 2.0](LICENSE).
