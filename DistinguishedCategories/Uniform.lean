@@ -84,10 +84,11 @@ lemma uniform_univ (f : X ⟶ Y) : ∃ d, UniformFibers (F.map f).left Set.univ 
 
 /-- Restricting one map to a fiber of a second map amounts to taking the
 paired map, with the second coordinate fixed. -/
-lemma uniform_fiber (f : X ⟶ Y) (g : X ⟶ Z) (z : Point F Z) :
-    ∃ d, UniformFibers (F.map f).left ((F.map g).left ⁻¹' {z.val}) d := by
+lemma uniform_fiber_all (f : X ⟶ Y) (g : X ⟶ Z) :
+    ∃ d, ∀ z : Point F Z, UniformFibers (F.map f).left ((F.map g).left ⁻¹' {z.val}) d := by
   let k := prod.lift f g
   obtain ⟨d, hd⟩ := uniform_univ F k
+  refine ⟨d, fun z => ?_⟩
   obtain ⟨i, hi, _, _, hi'⟩ := exists_slice F Y z
   have hf (x) : (F.map prod.fst).left ((F.map k).left x) = (F.map f).left x := by
     rw [← map_comp_apply, show k ≫ prod.fst = f from prod.lift_fst ..]
@@ -106,13 +107,18 @@ lemma uniform_fiber (f : X ⟶ Y) (g : X ⟶ Z) (z : Point F Z) :
     have ge := ptDim_image_le (F.obj Y).hom (F.map prod.fst).left ((F.map k).left x)
     rw [hf] at ge
     exact le_antisymm le ge
-  refine ⟨d, ?_, ?_⟩
+  constructor
   · intro x hx
     exact (hd.bound x trivial).trans_eq (congrArg (· + d) (eq x hx))
   · intro x hx
     obtain ⟨t, _, ht, he, hd'⟩ := hd.lift x trivial
     exact ⟨t, by rw [Set.mem_preimage, ← hg, he, hg]; exact hx, ht,
       by rw [← hf, he, hf], by rwa [eq x hx] at hd'⟩
+
+lemma uniform_fiber (f : X ⟶ Y) (g : X ⟶ Z) (z : Point F Z) :
+    ∃ d, UniformFibers (F.map f).left ((F.map g).left ⁻¹' {z.val}) d := by
+  obtain ⟨d, hd⟩ := uniform_fiber_all F f g
+  exact ⟨d, hd z⟩
 
 variable {F} {S : Set (F.obj X).left}
 

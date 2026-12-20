@@ -11,7 +11,10 @@ public import DistinguishedCategories.FiberDimension
 public import DistinguishedCategories.FiniteFibers
 public import DistinguishedCategories.Optimal
 public import DistinguishedCategories.OptimalDescent
+public import DistinguishedCategories.SigmaFunctoriality
 public import DistinguishedCategories.SigmaOrbit
+public import DistinguishedCategories.SigmaProduct
+public import DistinguishedCategories.SigmaSpecial
 public import DistinguishedCategories.Special
 public import DistinguishedCategories.TranscendenceOne
 public import DistinguishedCategories.Transfer

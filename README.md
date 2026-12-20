@@ -5,7 +5,7 @@ Lean 4 formalization by **Fabrizio Barroero**.
 This project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in the following papers.
 
 1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–12.
-2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
+2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2, 3 and 5.
 
 The current focus is on definitions and results that hold in an arbitrary distinguished category. Concrete examples and their arithmetic applications are outside the present scope.
 
@@ -69,10 +69,14 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [Singleton](DistinguishedCategories/Singleton.lean) | Reduction to optimal singletons (Theorem 11.1), including the version for a class of objects. |
 | [Conjectures](DistinguishedCategories/Conjectures.lean) | Zilber's and Pink's formulations (Conjectures 12.1 and 12.2), the implication from finiteness to non-density (Lemma 12.3) and equivalence under (A5) (Theorem 12.4). |
 | [FiniteSpan](DistinguishedCategories/FiniteSpan.lean), [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | Σ-orbits (second paper, Definition 3.1), functoriality, products, special points and the characterization by singleton components of slices (Propositions 3.2–3.5, Remark 3.6 and Lemma 3.7). |
+| [SigmaSpecial](DistinguishedCategories/SigmaSpecial.lean) | Σ-special and point-special subvarieties, the slice and starting-point criteria, and finite-fiber presentations (Definitions 5.1, 5.5 and 5.7 and Lemmas 5.2–5.4, 5.6, 5.8 and 5.10). |
+| [SigmaFunctoriality](DistinguishedCategories/SigmaFunctoriality.lean), [SigmaProduct](DistinguishedCategories/SigmaProduct.lean) | Images, products and components of inverse images (Proposition 5.11), and enlargement inside weakly special subvarieties (Corollary 5.12). |
 
 Theorem 10.7 is available as `transfer` for a class of objects and as `transfer_univ` for all objects of a very distinguished category. They package both conclusions as `Transfers.zp` and `Transfers.finite`. Use `Transfers.finite_of_lower_bounds` to omit the hypothesis on a preceding bound when the dimension or defect bound is zero.
 
 Theorem 12.4 is available as `zilber_iff_pink` for fixed bounds and as `zilberConjecture_iff_pinkConjecture` for all bounds. These prove equivalence of the conjectures. Both formulations remain propositions to be established in individual categories. The locus in Pink's formulation uses an integer codimension bound so that a subvariety of defect zero gives the empty locus.
+
+For the second paper, `sigmaOrbit F x Z` is the set of points of `Z` in the orbit of `x`. The two predicates `IsSigmaSpecial F (sigmaOrbit F x) S` and `IsSigmaPointSpecial F (sigmaOrbit F x Z) S` distinguish a presentation by a fiber over an orbit point from the presence of an orbit point in a weakly special subvariety. Under (A5), the latter implies the former. The weaker hypothesis in Remark 5.9 is available as `HasFinitePresentations F`.
 
 ### How the axioms are represented
 
