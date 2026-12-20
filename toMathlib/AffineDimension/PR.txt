@@ -1,0 +1,56 @@
+Krull dimension of finite type algebras over a field
+====================================================
+
+Injective integral extensions preserve Krull dimension. Apply this twice
+to Noether normalization to compute the dimension of an affine domain by
+transcendence degree and to show that a field extension preserves the
+dimension of any nontrivial finite type algebra.
+
+Why Mathlib
+-----------
+These are standard tools for computing dimensions of affine varieties and
+comparing their dimensions over different fields. The integral extension
+result also applies to arbitrary commutative rings. Keeping it separate
+lets users of going up obtain the equality without importing polynomial
+dimension theory or Noether normalization.
+
+Placement of Trdeg.lean
+-----------------------
+Existing file  Mathlib/RingTheory/Ideal/HasGoingUp.lean
+
+1. Algebra.integral_dimension
+   → Algebra.IsIntegral.ringKrullDim_eq
+   Insert immediately after end Algebra.HasGoingUp, following the instance
+   of_isIntegral. Keep [FaithfulSMul R S] for injectivity and orient the
+   equality as ringKrullDim S = ringKrullDim R. Going up and incomparability
+   give equality of coheights, and lying over gives surjectivity.
+
+New file  Mathlib/RingTheory/KrullDimension/FiniteType.lean
+
+2. Algebra.dimension_trdeg
+   → Algebra.FiniteType.exists_ringKrullDim_eq_and_trdeg_eq
+   First theorem, in namespace Algebra.FiniteType. Keep [IsDomain A].
+   The common witness n : ℕ compares a dimension in WithBot ℕ∞ with a
+   cardinal without choosing a conversion for infinite values.
+
+Placement of BaseChange.lean
+----------------------------
+New file  Mathlib/RingTheory/KrullDimension/FiniteType.lean (same as above)
+
+3. Algebra.ring_dimension_baseChange
+   → Algebra.FiniteType.ringKrullDim_tensorProduct_of_field
+   Place immediately after theorem 2 in a separate section with fields K
+   and L. Retain [Nontrivial A]. No domain hypothesis is needed. The proof
+   tensors a finite injective normalization map and applies theorem 1
+   before and after extending scalars.
+
+Dependencies
+------------
+The new file uses RingTheory.Ideal.HasGoingUp, RingTheory.NoetherNormalization,
+RingTheory.KrullDimension.Polynomial, RingTheory.KrullDimension.Field and
+RingTheory.AlgebraicIndependent.TranscendenceBasis. The base change proof
+also uses RingTheory.Flat.Basic and RingTheory.TensorProduct.{Finite,MvPolynomial}.
+All paths here are relative to Mathlib.
+
+No earlier proposal is needed. AltitudeFormula uses theorem 1 and
+PointDimension uses theorem 2.

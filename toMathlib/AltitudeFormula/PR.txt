@@ -1,0 +1,75 @@
+The altitude formula for affine domains
+========================================
+
+For every prime q in a finite type domain over a field, its height plus
+its coheight equals the Krull dimension of the ring. Noether normalization
+and going down produce a prime below a prescribed nonzero prime for which
+the quotient dimension drops by at most one. Iteration gives the equality.
+
+Why Mathlib
+-----------
+The formula converts codimension into the dimension of a quotient. This
+supports dimension calculations for closed subvarieties and components of
+fibers. Several pieces have weaker hypotheses and can be used separately.
+For instance, the last height bound works for maps of Noetherian rings
+without a ground field.
+
+Placement of Altitude.lean
+--------------------------
+Existing file  Mathlib/RingTheory/KrullDimension/Polynomial.lean
+After MvPolynomial.ringKrullDim_of_isNoetherianRing, start a field section.
+Use RingTheory.KrullDimension.Field and RingTheory.Jacobson.Ring.
+
+1. PrimeSpectrum.maximal_height_transfer (private)
+   → MvPolynomial.maximal_height_transfer (private)
+   Keep directly before lemma 2. This only transports the induction
+   hypothesis through a ring equivalence.
+
+2. PrimeSpectrum.polynomial_maximal_height
+   → MvPolynomial.ringKrullDim_eq_height_of_isMaximal
+   Place after helper 1. Use a finite variable type and field coefficients.
+   The result identifies the height of every maximal ideal.
+
+Existing file  Mathlib/RingTheory/Ideal/Height.lean
+
+3. PrimeSpectrum.quotient_dim_eq_coheight
+   → PrimeSpectrum.ringKrullDim_quotient_eq_coheight
+   Place after PrimeSpectrum.height_eq_orderHeight. Use the order
+   isomorphism between the quotient spectrum and the upper interval.
+   The result holds for every commutative ring.
+
+Existing file  Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean
+
+4. PrimeSpectrum.height_le_of_fiber_minimal
+   → PrimeSpectrum.height_le_of_minimal_in_fiber
+   Insert after Ideal.height_le_height_add_of_liesOver and before
+   Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown. Minimality
+   makes the height in the quotient zero in the preceding inequality.
+
+New file  Mathlib/RingTheory/KrullDimension/Altitude.lean
+Use namespace PrimeSpectrum. Keep the following three items in this order.
+
+5. PrimeSpectrum.exists_prime_cut
+   → PrimeSpectrum.exists_prime_cut (private)
+   First proof helper. Apply lemma 2 after descending to a polynomial
+   subring. Lift a principal prime by going down.
+
+6. PrimeSpectrum.exists_step
+   → PrimeSpectrum.exists_step (private)
+   Second proof helper. Apply helper 5 in the quotient by p, then use
+   lemma 3 to translate the dimension bound into a coheight bound.
+
+7. PrimeSpectrum.altitude
+   → PrimeSpectrum.ringKrullDim_eq_height_add_coheight
+   End the file with the public theorem. The field is an explicit
+   argument because the equality itself mentions only the ring and q.
+
+Dependencies
+------------
+Use Algebra.IsIntegral.ringKrullDim_eq from AffineDimension in helper 5.
+Import Mathlib.RingTheory.Ideal.HasGoingUp and NoetherNormalization
+directly in the new file along with the polynomial dimension, going down,
+factorization, height and rational root imports used in Altitude.lean.
+The transcendence degree theorem is unnecessary here. Lemmas 1–4 can be
+submitted independently of AffineDimension. Helpers 5 and 6 are public
+locally, but only the proof of the formula needs them.

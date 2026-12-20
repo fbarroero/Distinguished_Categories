@@ -1,0 +1,104 @@
+Dimension of a point closure over a field
+=========================================
+
+Let X be locally of finite type over a field K. The dimension of the
+closure of x in X is the transcendence degree of κ(x) over K. The proof
+passes from a prime quotient to an affine chart and then covers the
+closure by such charts. For a morphism over K, transcendence degree
+splits into contributions from the image point and the point in the fiber.
+
+Why Mathlib
+-----------
+This gives an algebraic way to compute a topological dimension on a
+scheme. The result applies to reducible schemes and arbitrary fields.
+It concerns the closure of a point, which can have a different dimension
+from the local ring there. Maps of residue fields, dimension bounds on
+open covers and the affine calculation are useful independently.
+
+Placement of PointDimension.lean
+--------------------------------
+Existing file  Mathlib/RingTheory/AlgebraicIndependent/TranscendenceBasis.lean
+Insert a section in namespace RingHom after trdeg_add_eq and before the
+following namespace IsTranscendenceBasis. Use fresh ring variables.
+
+1. RingHom.mapTrdeg
+   → RingHom.trdeg
+   Define the transcendence degree using f.toAlgebra. This lets users
+   specify the ring map when there are several algebra structures.
+
+2. RingHom.mapTrdeg_comp
+   → RingHom.trdeg_comp
+   Immediately after definition 1, specialize trdeg_add_eq to two
+   composable injective homomorphisms.
+
+3. RingHom.mapTrdeg_of_surjective
+   → RingHom.trdeg_eq_zero_of_surjective
+   Immediately after lemma 2, apply algebraicity of a surjective map.
+
+File introduced by AffineDimension  Mathlib/RingTheory/KrullDimension/FiniteType.lean
+
+4. RingHom.quotient_dimension_trdeg
+   → Ideal.exists_ringKrullDim_quotient_eq_and_trdeg_residueField_eq
+   Place after Algebra.FiniteType.exists_ringKrullDim_eq_and_trdeg_eq,
+   before the field extension section. Work in namespace Ideal with
+   p : Ideal A and [p.IsPrime]. Import Mathlib.RingTheory.LocalRing.ResidueField.Ideal.
+   Apply the affine domain theorem to A ⧸ p and use that its fraction
+   field is the residue field at p.
+
+Existing file  Mathlib/RingTheory/Spectrum/Prime/Topology.lean
+
+5. AlgebraicGeometry.affine_locus_dimension
+   → PrimeSpectrum.topologicalKrullDim_closure_singleton
+   Insert after PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim and
+   before end KrullDimension. Replace R : CommRingCat and x : Spec R by
+   R : Type u, [CommRing R] and x : PrimeSpectrum R. The proof only uses
+   the closed embedding of the spectrum of R ⧸ x.asIdeal.
+
+Existing file  Mathlib/Topology/KrullDimension.lean
+
+6. AlgebraicGeometry.dimension_le_of_charts
+   → topologicalKrullDim_le_of_forall_exists_isOpenEmbedding
+   Insert at the root after Topology.IsOpenEmbedding.coheight_map.
+   An upper bound on a covering family of open embeddings bounds the
+   dimension of the space. This step uses no rings or schemes.
+
+New file  Mathlib/AlgebraicGeometry/Dimension/Point.lean
+Use namespace AlgebraicGeometry.Scheme.Hom and the following order.
+
+7. AlgebraicGeometry.pointTrdeg
+   → AlgebraicGeometry.Scheme.Hom.pointTrdeg
+   First definition. Apply definition 1 to the map from the base field
+   to the residue field at x determined by the structure morphism p.
+
+8. AlgebraicGeometry.pointTrdeg_preimmersion
+   → AlgebraicGeometry.Scheme.Hom.pointTrdeg_comp_of_isPreimmersion
+   Follow definition 7 with invariance under a preimmersion. Use the
+   surjective residue field map and lemmas 2 and 3.
+
+9. AlgebraicGeometry.pointTrdeg_fiber
+   → AlgebraicGeometry.Scheme.Hom.pointTrdeg_fiber
+   Place after lemma 8. Use the fiber factorization and additivity to
+   express the transcendence degree as a sum.
+
+10. AlgebraicGeometry.affine_point_dimension
+    → AlgebraicGeometry.Scheme.Hom.affine_point_dimension (private)
+    Start the proof of the dimension theorem with the affine case.
+    Combine lemmas 4 and 5 using the affine residue field isomorphism.
+
+11. AlgebraicGeometry.chart_point_dimension
+    → AlgebraicGeometry.Scheme.Hom.chart_point_dimension (private)
+    Place after helper 10. For each point of the closure, choose an
+    affine chart through it and apply helper 10 and lemma 8.
+
+12. AlgebraicGeometry.point_dimension
+    → AlgebraicGeometry.Scheme.Hom.exists_topologicalKrullDim_closure_eq_and_pointTrdeg_eq
+    Finish with the public theorem, applying lemma 6 to the charts from
+    helper 11. Use a common natural number to compare the two dimensions.
+
+Dependencies
+------------
+Merge AffineDimension before item 4. Items 1–3, 5 and 6 can be reviewed
+independently. The new scheme file uses the modules above together with
+Mathlib.AlgebraicGeometry.Fiber and Mathlib.AlgebraicGeometry.Morphisms.FiniteType.
+The two chart helpers are public here. Making them private upstream keeps
+the choice of chart out of the public interface.

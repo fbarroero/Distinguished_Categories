@@ -1,0 +1,39 @@
+Testing preirreducibility on closed fibers
+==========================================
+
+Let f be a locally finitely presented morphism between schemes with
+Noetherian underlying spaces, and assume the target is Jacobson. If every
+fiber over a closed point is preirreducible, every fiber is preirreducible.
+Empty fibers are allowed.
+
+Why Mathlib
+-----------
+In applications one often knows the geometry of the closed fibers first.
+For opens U and V in the source, the points witnessing a failure are in
+(f(U) ∩ f(V)) ∖ f(U ∩ V). Chevalley's theorem makes this set constructible.
+A nonempty such set contains a closed point, contradicting the hypothesis.
+The closed-point argument is also useful for comparing constructible sets
+on arbitrary Jacobson spaces.
+
+Placement of Chevalley.lean
+--------------------------
+Existing file  Mathlib/Topology/Constructible.lean
+
+1. AlgebraicGeometry.constructible_has_closed
+   → Topology.IsConstructible.nonempty_inter_closedPoints
+   Insert after IsConstructible.empty_union_induction in namespace Topology.
+   Import Mathlib.Topology.JacobsonSpace. Qualify the existing locally closed
+   version as _root_.nonempty_inter_closedPoints inside the proof.
+
+Existing file  Mathlib/AlgebraicGeometry/Noetherian.lean
+
+2. AlgebraicGeometry.preirreducible_of_closed_fibers
+   → AlgebraicGeometry.Scheme.Hom.isPreirreducible_fiber_of_isClosed
+   Insert after quasiCompact_of_noetherianSpace_source. Apply the first
+   lemma to the constructible difference obtained from f.isConstructible_image.
+   Keep the conclusion on the set f ⁻¹' {y}. It makes no assertion about
+   geometric irreducibility after extending the residue field.
+
+No other proposal is needed. The Noetherian file imports FinitePresentation,
+where Chevalley's theorem lives. Importing Noetherian back into that file
+would create a cycle.

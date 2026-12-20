@@ -1,0 +1,42 @@
+Generic smoothness for dominant morphisms in characteristic zero
+================================================================
+
+A dominant, locally finite type morphism of integral schemes over a field
+of characteristic zero is smooth on a dense open of the source when the
+target is locally of finite type over the field. The image of this open
+is open and dense in the target. The theorem does not assert smoothness
+on the entire inverse image of a dense open of the target.
+
+Why Mathlib
+-----------
+Scheme.Hom.genericPoint_mem_smoothLocus_of_perfectField deals with a map
+to the spectrum of a perfect field. For a varying integral target, the
+relevant field is its function field. In characteristic zero this field
+is perfect, so formal smoothness at the generic point gives a relative
+version useful in dimension arguments. Restriction to the smooth locus
+itself works without any field hypothesis.
+
+Placement of SmoothLocus.lean
+-----------------------------
+Existing file  Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean
+Use namespace AlgebraicGeometry.Scheme.Hom for all three statements.
+
+1. AlgebraicGeometry.smooth_on_locus
+   → AlgebraicGeometry.Scheme.Hom.smooth_smoothLocus_ι_comp
+   Insert after Scheme.Hom.preimage_smoothLocus_eq. Assume only that f is
+   locally of finite presentation. This is the restriction lemma.
+
+2. AlgebraicGeometry.generic_smooth
+   → AlgebraicGeometry.Scheme.Hom.genericPoint_mem_smoothLocus_of_charZero
+   Insert after Scheme.Hom.genericPoint_mem_smoothLocus_of_perfectField.
+   Retain the explicit hypothesis that f sends generic point to generic
+   point. The proof uses the existing FunctionField import.
+
+3. AlgebraicGeometry.exists_dense_smooth_open
+   → AlgebraicGeometry.Scheme.Hom.exists_dense_open_smooth_of_charZero
+   Insert after Scheme.Hom.dense_smoothLocus_of_perfectField, before the
+   final namespace close. Apply the two lemmas above with U = f.smoothLocus.
+   Import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen for the
+   open mapping argument. State both density conclusions explicitly.
+
+This proposal has no dependency on another proposal.

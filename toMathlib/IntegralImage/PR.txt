@@ -1,0 +1,34 @@
+Scheme-theoretic images of integral schemes
+===========================================
+
+For a quasi-compact morphism f, the underlying set of its scheme-theoretic
+image is the closure of its range. If the source is integral, so is the
+scheme-theoretic image. The proof uses density of f.toImage for irreducibility
+and injectivity on sections over an affine basis for reducedness.
+
+Why Mathlib
+-----------
+A common way to construct an integral closed subscheme is to take the image
+of an integral scheme. Mathlib already provides the factorization and the
+injectivity lemma. These two results let users work with the resulting
+subscheme without reopening its ideal sheaf construction. Neither result
+requires a ground field, a finite type hypothesis or a reduced target.
+
+Placement of Image.lean
+-----------------------
+Existing file  Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.lean
+In section image, inside AlgebraicGeometry.Scheme, use the existing variable f.
+
+1. AlgebraicGeometry.range_imageι
+   → AlgebraicGeometry.Scheme.Hom.range_imageι
+   Insert after Hom.toImage_imageι, before the IsDominant f.toImage instance.
+   The new lemma packages IdealSheafData.range_subschemeι and Hom.support_ker.
+   The proof of the instance can then use f.range_imageι.
+
+2. AlgebraicGeometry.integral_image
+   → AlgebraicGeometry.Scheme.Hom.isIntegral_image
+   Insert after Hom.stalkFunctor_toImage_injective, before kerAdjunction.
+   Keep [QuasiCompact f] and [IsIntegral X]. Start with a theorem so that
+   f.isIntegral_image is available without adding a global instance.
+
+This proposal has no dependency on another proposal.

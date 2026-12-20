@@ -1,0 +1,40 @@
+Reduced finite type algebras over an algebraically closed field
+===============================================================
+
+If A is a reduced commutative algebra of finite type over an algebraically
+closed field k, evaluation at k-points detects zero in A. For any field
+extension L/k, a nilpotent in A ⊗[k] L has all its coefficients zero when
+expanded in a k-basis of L. Thus the tensor product is reduced.
+
+Why Mathlib
+-----------
+The evaluation lemma gives a form of the Nullstellensatz directly usable
+with an abstract affine algebra, avoiding a choice of generators. The
+tensor result handles transcendental field extensions as well. The nearby
+instance in GeometricallyReduced assumes an algebraic extension and a
+geometrically reduced algebra. Here the input is ordinary reducedness and
+the ground field is algebraically closed.
+
+Placement of Reduced.lean
+-------------------------
+Existing file  Mathlib/RingTheory/Nullstellensatz.lean
+
+1. Algebra.eq_zero_of_all_evaluations
+   → Algebra.eq_zero_of_forall_algHom_eq_zero
+   Add a section after end MvPolynomial in namespace Algebra. Keep the
+   quantifier over φ : A →ₐ[k] k. The file already imports Jacobson.Ring
+   for the proof that maximal ideals give evaluations.
+
+Existing file  Mathlib/RingTheory/Nilpotent/GeometricallyReduced.lean
+
+2. Algebra.reduced_tensor
+   → Algebra.isReduced_tensorProduct_of_isAlgClosed
+   Insert in namespace Algebra, section Field, after
+   IsGeometricallyReduced.of_forall_fg and before end Field. Give the
+   commutative algebra and field variables their own local binders.
+   Import Mathlib.RingTheory.Nullstellensatz for the first lemma and
+   Mathlib.LinearAlgebra.TensorProduct.Basis for the coefficient maps.
+   Keep the order A ⊗[k] L in the statement and use a named theorem.
+
+No other proposal is needed. Removing finite generation via
+IsReduced.tensorProduct_of_flat_of_forall_fg would be a further result.

@@ -1,0 +1,41 @@
+Finite sets in algebraically closed extensions
+==============================================
+
+Given an algebraically closed extension L/K, enclose any finite subset of
+L in an algebraically closed intermediate field of finite transcendence
+degree over K. The construction starts at the relative algebraic closure
+of K in L. Each step adjoins one element and takes the relative algebraic
+closure again. Each step has transcendence degree at most one.
+
+Why Mathlib
+-----------
+This is a way to descend finitely many coefficients while keeping a
+hypothesis on the field. For instance, setting P to True gives a small
+algebraically closed field containing all entries of a matrix. For a
+nontrivial P, an induction over a finite set reduces the verification to
+a single field extension at a time. Neither construction needs geometric
+objects or characteristic zero.
+
+Placement of FieldTower.lean
+----------------------------
+Existing file  Mathlib/RingTheory/AlgebraicIndependent/AlgebraicClosure.lean
+After IntermediateField.isTranscendenceBasis_adjoin_iff and before the
+final end IntermediateField, start a section for K, L and [IsAlgClosed L].
+Import Mathlib.FieldTheory.FinTrdeg. The file already combines algebraic
+closure and adjoining elements in an intermediate field.
+
+1. IntermediateField.exists_closed_simple_extension
+   → IntermediateField.exists_isAlgClosed_trdeg_le_one
+   First lemma in the section. Keep the witness E : IntermediateField K L
+   and x ∈ E explicit. The closure of K(x) need not itself be a simple
+   extension, which motivates the proposed name.
+
+2. IntermediateField.exists_intermediate_with
+   → IntermediateField.exists_isAlgClosed_finTrdeg_of_finite
+   Place immediately after lemma 1. Keep the base case P (algebraicClosure
+   K L) and the step hypothesis on D.restrictScalars K. Use FinTrdeg.trans
+   to pass from the one-element step to the whole finite set.
+
+This proposal has no dependency on another proposal. The single-element
+lemma is independently useful even if reviewers prefer a separate statement
+specializing the second lemma to P = True.
