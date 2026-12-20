@@ -5,27 +5,27 @@ Authors: Fabrizio Barroero
 -/
 module
 
-public import DistinguishedCategories.Basic
-public import DistinguishedCategories.Conjectures
-public import DistinguishedCategories.FiberDimension
-public import DistinguishedCategories.FiniteFibers
-public import DistinguishedCategories.MordellLang
-public import DistinguishedCategories.MordellLangTransfer
-public import DistinguishedCategories.Optimal
-public import DistinguishedCategories.OptimalDescent
-public import DistinguishedCategories.SigmaFiniteness
-public import DistinguishedCategories.SigmaFunctoriality
-public import DistinguishedCategories.SigmaLift
-public import DistinguishedCategories.SigmaOptimal
-public import DistinguishedCategories.SigmaOrbit
-public import DistinguishedCategories.SigmaProduct
-public import DistinguishedCategories.SigmaSpecial
-public import DistinguishedCategories.SliceDefect
-public import DistinguishedCategories.Special
-public import DistinguishedCategories.TranscendenceOne
-public import DistinguishedCategories.Transfer
-public import DistinguishedCategories.WeakFiniteness
-public import DistinguishedCategories.ZeroDefect
+public import DistinguishedCategories.Foundations.Basic
+public import DistinguishedCategories.Foundations.Special
+public import DistinguishedCategories.Geometry.FiberDimension
+public import DistinguishedCategories.MordellLang.MordellLang
+public import DistinguishedCategories.MordellLang.MordellLangTransfer
+public import DistinguishedCategories.MordellLang.SigmaFiniteness
+public import DistinguishedCategories.MordellLang.SigmaLift
+public import DistinguishedCategories.MordellLang.SigmaOptimal
+public import DistinguishedCategories.MordellLang.SliceDefect
+public import DistinguishedCategories.Optimality.Optimal
+public import DistinguishedCategories.Optimality.WeakFiniteness
+public import DistinguishedCategories.Sigma.SigmaFunctoriality
+public import DistinguishedCategories.Sigma.SigmaOrbit
+public import DistinguishedCategories.Sigma.SigmaProduct
+public import DistinguishedCategories.Sigma.SigmaSpecial
+public import DistinguishedCategories.Transfer.TranscendenceOne
+public import DistinguishedCategories.Transfer.Transfer
+public import DistinguishedCategories.ZilberPink.Conjectures
+public import DistinguishedCategories.ZilberPink.FiniteFibers
+public import DistinguishedCategories.ZilberPink.OptimalDescent
+public import DistinguishedCategories.ZilberPink.ZeroDefect
 
 /-!
 # Distinguished categories

@@ -3,7 +3,7 @@ version = "0.1.0"
 description = "A Lean formalization of distinguished categories in the sense of Barroero and Dill"
 license = "Apache-2.0"
 keywords = ["math", "algebraic-geometry", "category-theory"]
-defaultTargets = ["DistinguishedCategories"]
+defaultTargets = ["DistinguishedCategories", "toMathlib"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -18,3 +18,7 @@ rev = "v4.38.0-rc2"
 
 [[lean_lib]]
 name = "DistinguishedCategories"
+
+[[lean_lib]]
+name = "toMathlib"
+globs = ["toMathlib.+"]

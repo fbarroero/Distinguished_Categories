@@ -40,42 +40,59 @@ example {X : C} {S : Set (F.obj X).left} (h : IsSpecial F S) :
 
 The objects and arrows of `C` are the distinguished varieties and distinguished morphisms. The functor `F` realizes them over an algebraically closed field `K` of characteristic zero. The underlying scheme of `X` is `(F.obj X).left`, and its structure morphism is `(F.obj X).hom`. The variety hypotheses make these schemes integral, separated and of finite type over `K`.
 
+## Repository layout
+
+`import DistinguishedCategories` loads the whole library. For a smaller import, use the folder and file name, for example `import DistinguishedCategories.Foundations.Special`.
+
+| Folder | Contents |
+| --- | --- |
+| [Foundations](DistinguishedCategories/Foundations/) | Axioms, special and weakly special subvarieties, intersections and closures. |
+| [Geometry](DistinguishedCategories/Geometry/) | Subvarieties, smoothness and dimension of fibers. |
+| [Optimality](DistinguishedCategories/Optimality/) | Defect, optimality and weak finiteness. |
+| [BaseChange](DistinguishedCategories/BaseChange/) | Extension of the ground field, descent and preservation of the axioms. |
+| [ZilberPink](DistinguishedCategories/ZilberPink/) | Finiteness statements, reductions and equivalent forms of the conjecture. |
+| [Transfer](DistinguishedCategories/Transfer/) | Fields of definition and transfer of Zilber–Pink along field extensions. |
+| [Sigma](DistinguishedCategories/Sigma/) | Finite spans, Σ-orbits and Σ-special subvarieties. |
+| [MordellLang](DistinguishedCategories/MordellLang/) | Mordell–Lang, Σ-optimality and finiteness. |
+
+[toMathlib](toMathlib/README.md) collects general results in a separate Lean library, with one folder per proposed Mathlib pull request. Run `lake build toMathlib` to check these results independently of the distinguished-category theory.
+
 ## Formalization guide
 
 | Module | Definitions and results |
 | --- | --- |
-| [Basic](DistinguishedCategories/Basic.lean) | `IsDistinguished` (Definition 2.1 in both papers), rational points and their maps, finite fibers and the factorization in (A4). |
-| [Special](DistinguishedCategories/Special.lean) | Special subvarieties, special points and weakly special subvarieties. Special implies weakly special (first paper, Lemma 6.5). Finite-fiber presentations, point sources and the refined fiber product cover (second paper, Lemmas 2.3–2.4). |
-| [Products](DistinguishedCategories/Products.lean), [FiberImage](DistinguishedCategories/FiberImage.lean) | Closed fiber images and presentations by irreducible fibers (Lemmas 6.2 and 6.6). |
-| [Intersection](DistinguishedCategories/Intersection.lean), [Closure](DistinguishedCategories/Closure.lean) | Images, components of intersections, and the smallest special and weakly special subvarieties containing a given subvariety. |
-| [Trdeg](DistinguishedCategories/Trdeg.lean), [PointDimension](DistinguishedCategories/PointDimension.lean), [Dimension](DistinguishedCategories/Dimension.lean) | Krull dimension via transcendence degree and the dimension formula for points of fibers. |
-| [Altitude](DistinguishedCategories/Altitude.lean), [FiberLowerBound](DistinguishedCategories/FiberLowerBound.lean) | Codimension and the lower bound for dimensions of fiber components (Theorem 7.3(1)). |
-| [GenericSmooth](DistinguishedCategories/GenericSmooth.lean), [FiberDimension](DistinguishedCategories/FiberDimension.lean) | Generic smoothness and the expected fiber dimension over a dense open in characteristic zero (Theorem 7.3(2)). |
-| [Uniform](DistinguishedCategories/Uniform.lean), [Relative](DistinguishedCategories/Relative.lean), [Defect](DistinguishedCategories/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
-| [Smooth](DistinguishedCategories/Smooth.lean), [Optimal](DistinguishedCategories/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
-| [WeakFiniteness](DistinguishedCategories/WeakFiniteness.lean) | Weak finiteness (A5), refinement to families with irreducible fibers, base change and very distinguished categories (Definition 9.1). |
-| [ReducedExtension](DistinguishedCategories/ReducedExtension.lean), [ClosedFibers](DistinguishedCategories/ClosedFibers.lean), [FiberIrreducibility](DistinguishedCategories/FiberIrreducibility.lean), [FiberExtension](DistinguishedCategories/FiberExtension.lean) | Reducedness of varieties, irreducibility of fibers and their dimensions under extension of the ground field. |
-| [BaseChangeAxioms](DistinguishedCategories/BaseChangeAxioms.lean) | `baseChange_distinguished` proves that (A1)–(A4) hold after every algebraically closed extension. |
-| [Subvariety](DistinguishedCategories/Subvariety.lean), [SubvarietySmooth](DistinguishedCategories/SubvarietySmooth.lean) | Strict dimension inequalities, finite covers by subvarieties, integral scheme structures and smooth restrictions (Lemma 10.3). |
-| [ZilberPink](DistinguishedCategories/ZilberPink.lean), [FiniteFibers](DistinguishedCategories/FiniteFibers.lean) | `ZP F X m d` (Definition 10.1), the component criterion for optimal subvarieties, pullback under finite-fiber morphisms and equivalence in the surjective case (Lemmas 10.5–10.6). |
-| [Descent](DistinguishedCategories/Descent.lean), [BaseChange](DistinguishedCategories/BaseChange.lean), [BaseChangeDimension](DistinguishedCategories/BaseChangeDimension.lean) | Dimension bound for the closure of a projection (Lemma 10.2), preservation of irreducibility and dimension, and characterization of special subvarieties after field extension. |
-| [OptimalDescent](DistinguishedCategories/OptimalDescent.lean) | Extension and descent of optimal subvarieties with unchanged defect (Lemma 10.4). |
-| [OptimalFiber](DistinguishedCategories/OptimalFiber.lean), [PositiveDimension](DistinguishedCategories/PositiveDimension.lean) | The finiteness argument in Theorem 10.7 for positive-dimensional optimal subvarieties, including the restriction to a class of objects. |
-| [TranscendenceOne](DistinguishedCategories/TranscendenceOne.lean) | `zp_extension_one` and `finite_extension_one` prove parts (1) and (2) of Theorem 10.7 when the extension has transcendence degree at most one. |
-| [Tower](DistinguishedCategories/Tower.lean), [FieldTower](DistinguishedCategories/FieldTower.lean) | Comparison of direct and iterated base change, and induction by adjoining one element at a time. |
-| [Coefficients](DistinguishedCategories/Coefficients.lean), [AffineExtension](DistinguishedCategories/AffineExtension.lean), [FieldOfDefinition](DistinguishedCategories/FieldOfDefinition.lean) | Descent to an intermediate field containing finitely many coefficients. |
-| [Transfer](DistinguishedCategories/Transfer.lean) | Both conclusions of Theorem 10.7 over arbitrary algebraically closed extensions, assuming the family condition at intermediate algebraically closed fields of finite transcendence degree. |
-| [ZeroDefect](DistinguishedCategories/ZeroDefect.lean) | Optimal enlargements, maximal special subvarieties and descent of defect-zero Zilber–Pink under surjective morphisms (Lemma 10.8). |
-| [Singleton](DistinguishedCategories/Singleton.lean) | Reduction to optimal singletons (Theorem 11.1), including the version for a class of objects. |
-| [Conjectures](DistinguishedCategories/Conjectures.lean) | Zilber's and Pink's formulations (Conjectures 12.1 and 12.2), the implication from finiteness to non-density (Lemma 12.3) and equivalence under (A5) (Theorem 12.4). |
-| [FiniteSpan](DistinguishedCategories/FiniteSpan.lean), [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | Σ-orbits (second paper, Definition 3.1), functoriality, products, special points and the characterization by singleton components of slices (Propositions 3.2–3.5, Remark 3.6 and Lemma 3.7). |
-| [SigmaSpecial](DistinguishedCategories/SigmaSpecial.lean) | Σ-special and point-special subvarieties, the slice and starting-point criteria, and finite-fiber presentations (Definitions 5.1, 5.5 and 5.7 and Lemmas 5.2–5.4, 5.6, 5.8 and 5.10). |
-| [SigmaFunctoriality](DistinguishedCategories/SigmaFunctoriality.lean), [SigmaProduct](DistinguishedCategories/SigmaProduct.lean) | Images, products and components of inverse images (Proposition 5.11), and enlargement inside weakly special subvarieties (Corollary 5.12). |
-| [MordellLang](DistinguishedCategories/MordellLang.lean) | Weak and strong Mordell–Lang, the implication from strong to weak, and equivalence under the density hypothesis and (A5) (Definitions 7.1–7.2 and Lemma 7.3 of the second paper). |
-| [SliceDefect](DistinguishedCategories/SliceDefect.lean) | Characterization of Σ-special subvarieties by defect on a slice, and the implication from Zilber–Pink on a product to strong Mordell–Lang (Theorem 7.4). |
-| [SigmaOptimal](DistinguishedCategories/SigmaOptimal.lean) | Σ-subvarieties, Σ-atypicality and Σ-optimality, the defect identity and optimality of maximal Σ-atypical subvarieties (Definitions 7.5 and 7.7, Proposition 7.6 and Remark 7.8). |
-| [SigmaLift](DistinguishedCategories/SigmaLift.lean), [SigmaFiniteness](DistinguishedCategories/SigmaFiniteness.lean) | Lift Σ-optimal subvarieties, prove their finiteness and the equivalent finite cover statement, and deduce strong Mordell–Lang (Theorems 7.9–7.10 and Corollary 7.11). |
-| [WeakFiniteness](DistinguishedCategories/WeakFiniteness.lean), [MordellLangTransfer](DistinguishedCategories/MordellLangTransfer.lean) | Choose surjective parameter maps and transfer strong Mordell–Lang along the two maps of a family (Lemmas 7.12–7.13). |
+| [Basic](DistinguishedCategories/Foundations/Basic.lean) | `IsDistinguished` (Definition 2.1 in both papers), rational points and their maps, finite fibers and the factorization in (A4). |
+| [Special](DistinguishedCategories/Foundations/Special.lean) | Special subvarieties, special points and weakly special subvarieties. Special implies weakly special (first paper, Lemma 6.5). Finite-fiber presentations, point sources and the refined fiber product cover (second paper, Lemmas 2.3–2.4). |
+| [Products](DistinguishedCategories/Foundations/Products.lean), [FiberImage](DistinguishedCategories/Foundations/FiberImage.lean) | Closed fiber images and presentations by irreducible fibers (Lemmas 6.2 and 6.6). |
+| [Intersection](DistinguishedCategories/Foundations/Intersection.lean), [Closure](DistinguishedCategories/Foundations/Closure.lean) | Images, components of intersections, and the smallest special and weakly special subvarieties containing a given subvariety. |
+| [Trdeg](toMathlib/AffineDimension/Trdeg.lean), [PointDimension](toMathlib/PointDimension/PointDimension.lean), [Dimension](DistinguishedCategories/Geometry/Dimension.lean) | Krull dimension via transcendence degree and the dimension formula for points of fibers. |
+| [Altitude](toMathlib/AltitudeFormula/Altitude.lean), [FiberLowerBound](DistinguishedCategories/Geometry/FiberLowerBound.lean) | Codimension and the lower bound for dimensions of fiber components (Theorem 7.3(1)). |
+| [SmoothLocus](toMathlib/GenericSmoothness/SmoothLocus.lean), [GenericSmooth](DistinguishedCategories/Geometry/GenericSmooth.lean), [FiberDimension](DistinguishedCategories/Geometry/FiberDimension.lean) | Generic smoothness and the expected fiber dimension over a dense open in characteristic zero (Theorem 7.3(2)). |
+| [Uniform](DistinguishedCategories/Geometry/Uniform.lean), [Relative](DistinguishedCategories/Geometry/Relative.lean), [Defect](DistinguishedCategories/Optimality/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
+| [Smooth](DistinguishedCategories/Geometry/Smooth.lean), [Optimal](DistinguishedCategories/Optimality/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
+| [WeakFiniteness](DistinguishedCategories/Optimality/WeakFiniteness.lean) | Weak finiteness (A5), refinement to families with irreducible fibers, base change and very distinguished categories (Definition 9.1). |
+| [Reduced](toMathlib/ReducedTensorProduct/Reduced.lean), [ReducedExtension](DistinguishedCategories/BaseChange/ReducedExtension.lean), [Chevalley](toMathlib/ClosedFibers/Chevalley.lean), [ClosedFibers](DistinguishedCategories/BaseChange/ClosedFibers.lean), [FiberIrreducibility](DistinguishedCategories/BaseChange/FiberIrreducibility.lean), [FiberExtension](DistinguishedCategories/BaseChange/FiberExtension.lean) | Reducedness of varieties, irreducibility of fibers and their dimensions under extension of the ground field. |
+| [BaseChangeAxioms](DistinguishedCategories/BaseChange/BaseChangeAxioms.lean) | `baseChange_distinguished` proves that (A1)–(A4) hold after every algebraically closed extension. |
+| [Subvariety](DistinguishedCategories/Geometry/Subvariety.lean), [Image](toMathlib/IntegralImage/Image.lean), [SubvarietySmooth](DistinguishedCategories/Geometry/SubvarietySmooth.lean) | Strict dimension inequalities, finite covers by subvarieties, integral scheme structures and smooth restrictions (Lemma 10.3). |
+| [ZilberPink](DistinguishedCategories/ZilberPink/ZilberPink.lean), [FiniteFibers](DistinguishedCategories/ZilberPink/FiniteFibers.lean) | `ZP F X m d` (Definition 10.1), the component criterion for optimal subvarieties, pullback under finite-fiber morphisms and equivalence in the surjective case (Lemmas 10.5–10.6). |
+| [Descent](DistinguishedCategories/BaseChange/Descent.lean), [BaseChange](DistinguishedCategories/BaseChange/BaseChange.lean), [Affine base change](toMathlib/AffineDimension/BaseChange.lean), [BaseChangeDimension](DistinguishedCategories/BaseChange/BaseChangeDimension.lean) | Dimension bound for the closure of a projection (Lemma 10.2), preservation of irreducibility and dimension, and characterization of special subvarieties after field extension. |
+| [OptimalDescent](DistinguishedCategories/ZilberPink/OptimalDescent.lean) | Extension and descent of optimal subvarieties with unchanged defect (Lemma 10.4). |
+| [OptimalFiber](DistinguishedCategories/ZilberPink/OptimalFiber.lean), [PositiveDimension](DistinguishedCategories/ZilberPink/PositiveDimension.lean) | The finiteness argument in Theorem 10.7 for positive-dimensional optimal subvarieties, including the restriction to a class of objects. |
+| [TranscendenceOne](DistinguishedCategories/Transfer/TranscendenceOne.lean) | `zp_extension_one` and `finite_extension_one` prove parts (1) and (2) of Theorem 10.7 when the extension has transcendence degree at most one. |
+| [Tower](DistinguishedCategories/Transfer/Tower.lean), [FieldTower](toMathlib/AlgebraicallyClosedTowers/FieldTower.lean) | Comparison of direct and iterated base change, and induction by adjoining one element at a time. |
+| [Coefficients](DistinguishedCategories/BaseChange/Coefficients.lean), [AffineExtension](DistinguishedCategories/BaseChange/AffineExtension.lean), [FieldOfDefinition](DistinguishedCategories/Transfer/FieldOfDefinition.lean) | Descent to an intermediate field containing finitely many coefficients. |
+| [Transfer](DistinguishedCategories/Transfer/Transfer.lean) | Both conclusions of Theorem 10.7 over arbitrary algebraically closed extensions, assuming the family condition at intermediate algebraically closed fields of finite transcendence degree. |
+| [ZeroDefect](DistinguishedCategories/ZilberPink/ZeroDefect.lean) | Optimal enlargements, maximal special subvarieties and descent of defect-zero Zilber–Pink under surjective morphisms (Lemma 10.8). |
+| [Singleton](DistinguishedCategories/ZilberPink/Singleton.lean) | Reduction to optimal singletons (Theorem 11.1), including the version for a class of objects. |
+| [Conjectures](DistinguishedCategories/ZilberPink/Conjectures.lean) | Zilber's and Pink's formulations (Conjectures 12.1 and 12.2), the implication from finiteness to non-density (Lemma 12.3) and equivalence under (A5) (Theorem 12.4). |
+| [FiniteSpan](DistinguishedCategories/Sigma/FiniteSpan.lean), [SigmaOrbit](DistinguishedCategories/Sigma/SigmaOrbit.lean) | Σ-orbits (second paper, Definition 3.1), functoriality, products, special points and the characterization by singleton components of slices (Propositions 3.2–3.5, Remark 3.6 and Lemma 3.7). |
+| [SigmaSpecial](DistinguishedCategories/Sigma/SigmaSpecial.lean) | Σ-special and point-special subvarieties, the slice and starting-point criteria, and finite-fiber presentations (Definitions 5.1, 5.5 and 5.7 and Lemmas 5.2–5.4, 5.6, 5.8 and 5.10). |
+| [SigmaFunctoriality](DistinguishedCategories/Sigma/SigmaFunctoriality.lean), [SigmaProduct](DistinguishedCategories/Sigma/SigmaProduct.lean) | Images, products and components of inverse images (Proposition 5.11), and enlargement inside weakly special subvarieties (Corollary 5.12). |
+| [MordellLang](DistinguishedCategories/MordellLang/MordellLang.lean) | Weak and strong Mordell–Lang, the implication from strong to weak, and equivalence under the density hypothesis and (A5) (Definitions 7.1–7.2 and Lemma 7.3 of the second paper). |
+| [SliceDefect](DistinguishedCategories/MordellLang/SliceDefect.lean) | Characterization of Σ-special subvarieties by defect on a slice, and the implication from Zilber–Pink on a product to strong Mordell–Lang (Theorem 7.4). |
+| [SigmaOptimal](DistinguishedCategories/MordellLang/SigmaOptimal.lean) | Σ-subvarieties, Σ-atypicality and Σ-optimality, the defect identity and optimality of maximal Σ-atypical subvarieties (Definitions 7.5 and 7.7, Proposition 7.6 and Remark 7.8). |
+| [SigmaLift](DistinguishedCategories/MordellLang/SigmaLift.lean), [SigmaFiniteness](DistinguishedCategories/MordellLang/SigmaFiniteness.lean) | Lift Σ-optimal subvarieties, prove their finiteness and the equivalent finite cover statement, and deduce strong Mordell–Lang (Theorems 7.9–7.10 and Corollary 7.11). |
+| [WeakFiniteness](DistinguishedCategories/Optimality/WeakFiniteness.lean), [MordellLangTransfer](DistinguishedCategories/MordellLang/MordellLangTransfer.lean) | Choose surjective parameter maps and transfer strong Mordell–Lang along the two maps of a family (Lemmas 7.12–7.13). |
 
 Theorem 10.7 is available as `transfer` for a class of objects and as `transfer_univ` for all objects of a very distinguished category. They package both conclusions as `Transfers.zp` and `Transfers.finite`. Use `Transfers.finite_of_lower_bounds` to omit the hypothesis on a preceding bound when the dimension or defect bound is zero.
 
@@ -103,7 +120,7 @@ The formalization skips concrete examples and arithmetic applications, including
 
 ## Development
 
-Add new modules to [`DistinguishedCategories.lean`](DistinguishedCategories.lean) and begin each file with a short module description. Cite the relevant paper and statement number in the documentation. Run `lake build` before submitting a change.
+Place new project modules in the relevant topic folder and import them in [`DistinguishedCategories.lean`](DistinguishedCategories.lean). Begin each file with a short module description and cite the relevant paper and statement number where applicable. Run `lake build` to check both libraries before submitting a change.
 
 GitHub Actions checks the build on pushes and pull requests. To publish API documentation, select GitHub Actions as the Pages source and set the repository variable `DEPLOY_DOCS` to `true`. Documentation deployment then runs on pushes to the default branch.
 

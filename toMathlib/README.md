@@ -1,0 +1,27 @@
+# Proposed Mathlib contributions
+
+Each folder groups the Lean declarations for one proposed pull request. The modules import only Mathlib and other proposals listed here. The proofs use the Mathlib revision pinned in the [Lake configuration](../lakefile.toml).
+
+| Proposed PR | Main result | Files |
+| --- | --- | --- |
+| IntegralImage | For a quasi-compact morphism with integral source, the scheme-theoretic image is integral (`AlgebraicGeometry.integral_image`). | [Image](IntegralImage/Image.lean) |
+| ReducedTensorProduct | Extending scalars preserves reducedness for a finite type reduced algebra over an algebraically closed field (`Algebra.reduced_tensor`). | [Reduced](ReducedTensorProduct/Reduced.lean) |
+| ClosedFibers | For a locally finitely presented morphism of Noetherian schemes with Jacobson target, preirreducibility of all fibers can be checked over closed points (`AlgebraicGeometry.preirreducible_of_closed_fibers`). | [Chevalley](ClosedFibers/Chevalley.lean) |
+| GenericSmoothness | A dominant morphism of integral schemes locally of finite type over a characteristic-zero field is smooth on a dense open of the source (`AlgebraicGeometry.exists_dense_smooth_open`). | [SmoothLocus](GenericSmoothness/SmoothLocus.lean) |
+| AlgebraicallyClosedTowers | In an algebraically closed extension, enclose a finite set in an algebraically closed intermediate field of finite transcendence degree, preserving a property stable under steps of transcendence degree at most one (`IntermediateField.exists_intermediate_with`). | [FieldTower](AlgebraicallyClosedTowers/FieldTower.lean) |
+| AffineDimension | Compute Krull dimension of finite type domains over a field by transcendence degree (`Algebra.dimension_trdeg`) and prove invariance of dimension under field extension (`Algebra.ring_dimension_baseChange`). | [Trdeg](AffineDimension/Trdeg.lean), [BaseChange](AffineDimension/BaseChange.lean) |
+| AltitudeFormula | For a finite type domain over a field, the height and coheight of any prime sum to the Krull dimension (`PrimeSpectrum.altitude`). | [Altitude](AltitudeFormula/Altitude.lean) |
+| PointDimension | Compute the dimension of a point closure by the transcendence degree of its residue field (`AlgebraicGeometry.point_dimension`) and relate transcendence degrees in fibers (`AlgebraicGeometry.pointTrdeg_fiber`). | [PointDimension](PointDimension/PointDimension.lean) |
+
+## Suggested order
+
+**IntegralImage** is a small, independent first PR. **AffineDimension** should precede **AltitudeFormula** and **PointDimension**, which both import `AffineDimension.Trdeg`. All other folders can be reviewed independently.
+
+From the repository root, build all proposals or check a single module with its dependencies.
+
+```sh
+lake build toMathlib
+lake build toMathlib.IntegralImage.Image
+```
+
+Before submitting a proposal, check for overlapping results on Mathlib's current branch, adapt the names and imports to the destination modules, and replace any dependencies on earlier proposals with their upstream imports.
