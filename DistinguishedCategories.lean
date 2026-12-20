@@ -10,5 +10,6 @@ public import DistinguishedCategories.FiberDimension
 public import DistinguishedCategories.Optimal
 public import DistinguishedCategories.SigmaOrbit
 public import DistinguishedCategories.Special
+public import DistinguishedCategories.WeakFiniteness
 
 /-! # Distinguished categories -/

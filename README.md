@@ -2,7 +2,7 @@
 
 This Lean 4 project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in two papers.
 
-1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–8.
+1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–9.
 2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
 
 The current focus is on definitions and results that hold in an arbitrary distinguished category. Concrete examples and their arithmetic applications are outside the present scope.
@@ -51,6 +51,7 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [GenericSmooth](DistinguishedCategories/GenericSmooth.lean), [FiberDimension](DistinguishedCategories/FiberDimension.lean) | Generic smoothness and the expected fiber dimension over a dense open in characteristic zero (Theorem 7.3(2)). |
 | [Uniform](DistinguishedCategories/Uniform.lean), [Relative](DistinguishedCategories/Relative.lean), [Defect](DistinguishedCategories/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
 | [Smooth](DistinguishedCategories/Smooth.lean), [Optimal](DistinguishedCategories/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
+| [WeakFiniteness](DistinguishedCategories/WeakFiniteness.lean) | Weak finiteness (A5), refinement to families with irreducible fibers, base change and very distinguished categories (Definition 9.1). |
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
 
 ### How the axioms are represented
@@ -59,6 +60,7 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 - **(A2)** `fiberProductLocus` is the underlying set of the scheme equalizer inside the product. Reduction preserves this set. A finite family of distinguished images covers it exactly, and the family may be empty.
 - **(A3)** The structure morphism of the image of the terminal object is an isomorphism.
 - **(A4)** Each distinguished morphism has closed image and a factorization as in diagram (2.1) of the first paper. We distinguish finite morphisms from morphisms with finite fibers. We use the Krull dimensions of the irreducible scheme fibers of the middle map.
+- **(A5)** `WeakFiniteness F` is a separate hypothesis. `IsVeryDistinguished F` requires it after pullback to every algebraically closed extension of finite transcendence degree in the same universe as the base field.
 
 Subvarieties are represented by closed irreducible subsets of the underlying scheme. `Point F X` uses closed points, which Mathlib identifies with rational points via `AlgebraicGeometry.pointEquivClosedPoint`.
 
@@ -66,7 +68,7 @@ Subvarieties are represented by closed irreducible subsets of the underlying sch
 
 The library works in characteristic zero throughout the theory of distinguished categories. The proof of Theorem 7.3(2) uses this assumption for generic smoothness. The positive characteristic version of that supporting result is outside the current scope.
 
-Later goals include the remaining functoriality results for Σ-orbits. Weak finiteness (A5) will be a separate hypothesis.
+Later goals include proving that base change preserves (A1)–(A4) and the remaining functoriality results for Σ-orbits.
 
 ## Development
 
