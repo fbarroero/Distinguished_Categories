@@ -11,6 +11,9 @@ public import Mathlib.FieldTheory.FinTrdeg
 
 /-!
 # Weak finiteness and very distinguished categories (Section 9)
+
+State (A5) using finite families of fiber images, refine their presentations and define very
+distinguished categories by base change.
 -/
 
 @[expose] public section

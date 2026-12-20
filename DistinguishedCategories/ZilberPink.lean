@@ -9,6 +9,9 @@ public import DistinguishedCategories.SubvarietySmooth
 
 /-!
 # Finiteness of optimal subvarieties (Definition 10.1)
+
+Define the bounded finiteness assertion and prove basic cases using the characterization of
+optimal subvarieties as components of intersections.
 -/
 
 @[expose] public section

@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-!
 # Reducedness after extension of an algebraically closed ground field
+
+Detect nilpotents by evaluating coefficients at rational points. Deduce that integral
+varieties remain integral after extending an algebraically closed field.
 -/
 
 @[expose] public noncomputable section

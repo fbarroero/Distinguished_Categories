@@ -10,6 +10,9 @@ public import DistinguishedCategories.OptimalDescent
 
 /-!
 # The transcendence degree one step of Theorem 10.7
+
+Prove both transfer statements for extensions of transcendence degree at most one by
+separating subvarieties that descend from those that do not.
 -/
 
 @[expose] public section

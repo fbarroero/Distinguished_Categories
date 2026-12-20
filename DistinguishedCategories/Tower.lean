@@ -9,6 +9,9 @@ public import DistinguishedCategories.TranscendenceOne
 
 /-!
 # Comparing direct and iterated extensions of a realization
+
+Transport subvarieties, defects and finiteness statements between direct and iterated base
+changes along a tower of fields.
 -/
 
 @[expose] public noncomputable section

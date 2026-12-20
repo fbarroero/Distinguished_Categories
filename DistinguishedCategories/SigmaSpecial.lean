@@ -9,6 +9,9 @@ public import DistinguishedCategories.SigmaOrbit
 
 /-!
 # Σ-special and point-special subvarieties (Section 5 of the second paper)
+
+Define both notions of specialness relative to an orbit. Characterize Σ-special subvarieties
+by slices and prove that point-special implies Σ-special under (A5).
 -/
 
 @[expose] public section

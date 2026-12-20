@@ -11,6 +11,9 @@ public import DistinguishedCategories.WeakFiniteness
 
 /-!
 # Optimal subvarieties in a fixed family of fibers (Theorem 10.7)
+
+Control optimal subvarieties arising from one family of fibers by lifting components and
+applying finiteness in lower dimension.
 -/
 
 @[expose] public section

@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # Invariance of dimension under extension of the ground field
+
+Use Noether normalization on affine charts to prove that extending the ground field preserves
+the dimension of a subvariety.
 -/
 
 @[expose] public noncomputable section

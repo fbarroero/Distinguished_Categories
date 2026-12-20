@@ -10,6 +10,9 @@ public import DistinguishedCategories.BaseChangeAxioms
 
 /-!
 # Transfer of Zilber–Pink to arbitrary algebraically closed extensions (Theorem 10.7)
+
+Combine descent to a field of definition with induction along a tower to transfer Zilber–Pink
+finiteness to arbitrary algebraically closed extensions.
 -/
 
 @[expose] public noncomputable section

@@ -11,6 +11,9 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 
 /-!
 # The fiber dimension theorem, lower bound (Theorem 7.3(1))
+
+Reduce the lower bound on fiber component dimensions to a codimension estimate in affine
+charts.
 -/
 
 @[expose] public noncomputable section

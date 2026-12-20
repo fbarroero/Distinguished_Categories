@@ -11,6 +11,9 @@ public import Mathlib.Topology.LocalAtTarget
 
 /-!
 # Dimension of a scheme point and its dimension in a fiber
+
+Compute the dimension of a point closure from the transcendence degree of its residue field,
+first in affine charts and then on schemes.
 -/
 
 @[expose] public noncomputable section

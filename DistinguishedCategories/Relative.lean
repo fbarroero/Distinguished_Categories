@@ -9,6 +9,9 @@ public import DistinguishedCategories.Uniform
 
 /-!
 # Relative dimension and subvarieties (Lemma 7.6)
+
+Use uniform fiber dimensions to compute dimensions of irreducible components over a subvariety
+of the target.
 -/
 
 @[expose] public noncomputable section

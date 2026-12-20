@@ -11,6 +11,9 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-!
 # Finite sets in algebraically closed extensions
+
+Put a finite set of elements inside an algebraically closed intermediate field by adjoining
+one element at a time and taking algebraic closures.
 -/
 
 @[expose] public noncomputable section

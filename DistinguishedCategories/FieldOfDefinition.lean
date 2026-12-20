@@ -10,6 +10,9 @@ public import DistinguishedCategories.AffineExtension
 
 /-!
 # Descending a subvariety to a field of finite transcendence degree
+
+Use finitely many coefficients and the comparison of iterated base changes to descend a
+subvariety to an intermediate field.
 -/
 
 @[expose] public noncomputable section

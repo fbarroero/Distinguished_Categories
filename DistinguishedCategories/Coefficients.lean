@@ -9,6 +9,9 @@ public import DistinguishedCategories.FieldTower
 
 /-!
 # Fields of definition of closed sets in an affine chart
+
+Extract finitely many coefficients from tensor products and defining ideals so that membership
+in an affine closed set can be checked over an intermediate field.
 -/
 
 @[expose] public noncomputable section

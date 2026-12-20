@@ -9,6 +9,9 @@ public import DistinguishedCategories.Coefficients
 
 /-!
 # Affine charts for extensions of the ground field
+
+Describe affine charts after scalar extension by tensor products. A chart through the generic
+point supplies finitely many coefficients defining a subvariety.
 -/
 
 @[expose] public noncomputable section

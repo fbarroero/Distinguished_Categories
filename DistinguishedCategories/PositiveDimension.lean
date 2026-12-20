@@ -9,6 +9,9 @@ public import DistinguishedCategories.OptimalFiber
 
 /-!
 # Finiteness of positive-dimensional optimal subvarieties (Theorem 10.7)
+
+Combine the finitely many families supplied by weak finiteness to control positive-dimensional
+optimal subvarieties.
 -/
 
 @[expose] public section

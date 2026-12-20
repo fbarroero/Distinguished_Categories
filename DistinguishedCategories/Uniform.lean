@@ -9,6 +9,9 @@ public import DistinguishedCategories.Dimension
 
 /-!
 # Uniform dimensions of restricted fibers (Lemmas 7.4 and 7.5)
+
+Derive uniform fiber dimensions from (A4) and extend the dimension formula to restrictions to
+special and weakly special subvarieties.
 -/
 
 @[expose] public section

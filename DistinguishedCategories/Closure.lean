@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 
 /-!
 # Special and weakly special closures (Definition 7.1)
+
+Construct the smallest special and weakly special subvarieties containing a given subvariety
+and show how these closures behave under distinguished maps.
 -/
 
 @[expose] public section

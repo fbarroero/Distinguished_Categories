@@ -9,6 +9,9 @@ public import DistinguishedCategories.SigmaSpecial
 
 /-!
 # Images, inverse images and enlargement of Σ-special subvarieties
+
+Prove the image and inverse-image assertions of Proposition 5.11 and show that a weakly
+special enlargement of a Σ-special subvariety is Σ-special under (A5).
 -/
 
 @[expose] public section

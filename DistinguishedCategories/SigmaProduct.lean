@@ -9,6 +9,9 @@ public import DistinguishedCategories.SigmaSpecial
 
 /-!
 # Products of Σ-special and point-special subvarieties (Proposition 5.11(2))
+
+Prove irreducibility of products using rational slices, then show that products preserve both
+Σ-special and point-special subvarieties.
 -/
 
 @[expose] public section

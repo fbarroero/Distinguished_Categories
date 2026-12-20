@@ -9,6 +9,9 @@ public import DistinguishedCategories.Singleton
 
 /-!
 # Zilber's and Pink's formulations (Section 12)
+
+State both conjectures and prove their equivalence under (A5). The reverse implication reduces
+non-density to finiteness of optimal singletons.
 -/
 
 @[expose] public section

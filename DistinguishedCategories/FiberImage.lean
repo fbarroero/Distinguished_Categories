@@ -9,6 +9,9 @@ public import DistinguishedCategories.Products
 
 /-!
 # Irreducible presentations of weakly special subvarieties (Lemma 6.6)
+
+Present a weakly special subvariety as the image of an entire irreducible fiber. This also
+proves that distinguished maps preserve weakly special subvarieties.
 -/
 
 @[expose] public section

@@ -9,6 +9,9 @@ public import DistinguishedCategories.Descent
 
 /-!
 # Subvarieties and special subvarieties after extending the ground field
+
+Prove that subvarieties stay irreducible after field extension and identify the special
+subvarieties over the larger field.
 -/
 
 @[expose] public noncomputable section

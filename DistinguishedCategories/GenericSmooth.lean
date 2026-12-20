@@ -9,6 +9,9 @@ public import DistinguishedCategories.FiberLowerBound
 
 /-!
 # Generic smoothness and relative point dimension in characteristic zero
+
+Construct smooth pieces in characteristic zero and control relative dimension on them for the
+dense-open fiber dimension theorem.
 -/
 
 @[expose] public noncomputable section

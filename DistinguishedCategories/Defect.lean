@@ -9,6 +9,9 @@ public import DistinguishedCategories.Relative
 
 /-!
 # Defect and the defect condition (Section 7)
+
+Define defect and weak defect, then compare their changes under inclusion. This comparison
+implies that optimal subvarieties are weakly optimal.
 -/
 
 @[expose] public section

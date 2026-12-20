@@ -9,6 +9,9 @@ public import DistinguishedCategories.BaseChangeDimension
 
 /-!
 # Dimension of irreducible fibers after base change
+
+Compare the Krull dimensions of corresponding irreducible scheme fibers in a cartesian square,
+allowing nonreduced fibers.
 -/
 
 @[expose] public noncomputable section

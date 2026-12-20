@@ -9,6 +9,9 @@ public import DistinguishedCategories.FiberDimension
 
 /-!
 # Strict dimension inequalities and finite decompositions of closed subsets
+
+Prove strict dimension growth under proper inclusion and give finite covers by irreducible
+closed subsets in Noetherian spaces.
 -/
 
 @[expose] public noncomputable section

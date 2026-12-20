@@ -1,6 +1,6 @@
 # Distinguished categories
 
-Lean 4 formalization by **Fabrizio Barroero**.
+The Lean 4 formalization was carried out by **Astra** under the guidance of **Fabrizio Barroero**.
 
 This project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in the following papers.
 
@@ -96,7 +96,7 @@ Corollary 10.9 concerns a concrete family of Shimura varieties and is outside th
 
 ## Development
 
-Add new modules to [`DistinguishedCategories.lean`](DistinguishedCategories.lean) and cite the relevant paper and statement number in their documentation. Run `lake build` before submitting a change.
+Add new modules to [`DistinguishedCategories.lean`](DistinguishedCategories.lean) and begin each file with a short module description. Cite the relevant paper and statement number in the documentation. Run `lake build` before submitting a change.
 
 GitHub Actions checks the build on pushes and pull requests. To publish API documentation, select GitHub Actions as the Pages source and set the repository variable `DEPLOY_DOCS` to `true`. Documentation deployment then runs on pushes to the default branch.
 

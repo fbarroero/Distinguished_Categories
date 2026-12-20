@@ -9,6 +9,9 @@ public import DistinguishedCategories.PositiveDimension
 
 /-!
 # Reduction to optimal singletons (Theorem 11.1)
+
+Reduce finiteness of all optimal subvarieties of bounded defect to the case of singletons by
+induction on the dimension bound.
 -/
 
 @[expose] public section

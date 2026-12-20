@@ -9,6 +9,9 @@ public import DistinguishedCategories.ZilberPink
 
 /-!
 # Zilber–Pink under morphisms with finite fibers (Lemmas 10.5 and 10.6)
+
+Pull Zilber–Pink finiteness back along distinguished maps with finite fibers. Prove the
+converse for surjective maps.
 -/
 
 @[expose] public section

@@ -9,6 +9,9 @@ public import DistinguishedCategories.OptimalFiber
 
 /-!
 # Finite fibers and spans of distinguished morphisms for Σ-orbits
+
+Use uniform fiber dimensions to detect finite fibers at one point. Lift rational points with
+equal images to a common source while preserving the required finiteness.
 -/
 
 @[expose] public section

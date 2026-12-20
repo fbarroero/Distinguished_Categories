@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # Lifting generalizations under smooth maps
+
+Lift generalizations along smooth morphisms with control of point dimensions, using polynomial
+fibers and local charts.
 -/
 
 @[expose] public noncomputable section

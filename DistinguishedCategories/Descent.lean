@@ -10,6 +10,9 @@ public import DistinguishedCategories.WeakFiniteness
 
 /-!
 # Dimension bounds under extension of the ground field (Lemma 10.2)
+
+Bound the dimension of the closure of a projection by the dimension upstairs plus the
+transcendence degree of the field extension.
 -/
 
 @[expose] public noncomputable section

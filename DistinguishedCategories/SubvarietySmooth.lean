@@ -10,6 +10,9 @@ public import DistinguishedCategories.Optimal
 
 /-!
 # Smooth restrictions of morphisms to subvarieties (Lemma 10.3)
+
+Equip subvarieties with integral scheme structures and find dense open sets on which a
+morphism restricts to a smooth map onto its image closure.
 -/
 
 @[expose] public noncomputable section

@@ -10,6 +10,9 @@ public import DistinguishedCategories.AffineExtension
 
 /-!
 # Irreducibility of fibers under arbitrary field extension
+
+Descend open neighborhoods to a finitely generated subalgebra and use them to prove that
+irreducibility of fibers survives arbitrary field extension.
 -/
 
 @[expose] public noncomputable section

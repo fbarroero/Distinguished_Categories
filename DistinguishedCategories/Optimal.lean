@@ -10,6 +10,9 @@ public import DistinguishedCategories.Smooth
 
 /-!
 # Optimality (Section 8)
+
+Define optimality for defect and weak defect. Prove that optimality implies weak optimality
+and study the image of an optimal subvariety under a smooth restriction.
 -/
 
 @[expose] public section

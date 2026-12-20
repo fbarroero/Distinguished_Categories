@@ -9,6 +9,9 @@ public import DistinguishedCategories.Special
 
 /-!
 # Products, slices and images of fibers (Section 6)
+
+Realize categorical products as scheme pullbacks. Use rational slices to prove closedness of
+fiber images and lift pairs of points with matching images.
 -/
 
 @[expose] public section

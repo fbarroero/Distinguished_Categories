@@ -21,4 +21,9 @@ public import DistinguishedCategories.Transfer
 public import DistinguishedCategories.WeakFiniteness
 public import DistinguishedCategories.ZeroDefect
 
-/-! # Distinguished categories -/
+/-!
+# Distinguished categories
+
+Import this module to use the whole library, including the axioms, the Zilber–Pink results and
+the theory of Σ-orbits.
+-/

@@ -10,6 +10,9 @@ public import DistinguishedCategories.FiniteSpan
 /-!
 # Σ-orbits
 
+Define the orbit of a rational point across all distinguished varieties. Describe its behavior
+under maps and products and characterize membership by special slices.
+
 Section 3 of Barroero and Dill,
 [Hecke orbits and the Mordell-Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193).
 -/

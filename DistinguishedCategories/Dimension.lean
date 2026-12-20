@@ -11,6 +11,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
 /-!
 # Dimensions of varieties and fibers
+
+Define dimension for subsets and relate the dimension of a point to those of its image and its
+position in the fiber. Introduce the uniform fiber property.
 -/
 
 @[expose] public noncomputable section

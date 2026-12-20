@@ -9,6 +9,9 @@ public import DistinguishedCategories.FiberExtension
 
 /-!
 # Checking irreducibility of fibers on closed points
+
+Use Chevalley's theorem to detect reducible fibers at closed points. Apply this criterion to
+products with a finite type parameter scheme.
 -/
 
 @[expose] public noncomputable section

@@ -9,6 +9,9 @@ public import DistinguishedCategories.GenericSmooth
 
 /-!
 # The fiber dimension theorem over a dense open (Theorem 7.3(2))
+
+Find a dense open in the target over which the fiber components have the expected dimension in
+characteristic zero.
 -/
 
 @[expose] public noncomputable section

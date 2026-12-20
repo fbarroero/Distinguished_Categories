@@ -10,6 +10,9 @@ public import DistinguishedCategories.ZilberPink
 
 /-!
 # Descent of optimal subvarieties (Lemma 10.4)
+
+Compare optimal subvarieties of a fixed variety before and after extending the ground field,
+preserving the defect bound.
 -/
 
 @[expose] public section

@@ -9,6 +9,9 @@ public import DistinguishedCategories.ZilberPink
 
 /-!
 # Optimal subvarieties of defect zero and surjective morphisms (Lemma 10.8)
+
+Identify optimal subvarieties of defect zero with maximal special subvarieties. Descend their
+finiteness along surjective distinguished morphisms.
 -/
 
 @[expose] public section

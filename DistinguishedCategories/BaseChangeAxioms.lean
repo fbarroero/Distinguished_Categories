@@ -10,6 +10,9 @@ public import DistinguishedCategories.ReducedExtension
 
 /-!
 # Products, equalizers and factorizations under base change
+
+Prove that a distinguished category remains distinguished after extending the algebraically
+closed ground field. The proof checks (A1)–(A4) on the base-changed functor.
 -/
 
 @[expose] public noncomputable section

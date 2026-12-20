@@ -9,6 +9,9 @@ public import DistinguishedCategories.FiberImage
 
 /-!
 # Preimages and intersections (Lemmas 6.7 and 6.8)
+
+Prove that irreducible components of inverse images and intersections preserve both
+specialness and weak specialness.
 -/
 
 @[expose] public section
