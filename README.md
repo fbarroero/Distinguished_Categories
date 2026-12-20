@@ -68,7 +68,7 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [ZeroDefect](DistinguishedCategories/ZeroDefect.lean) | Optimal enlargements, maximal special subvarieties and descent of defect-zero Zilber–Pink under surjective morphisms (Lemma 10.8). |
 | [Singleton](DistinguishedCategories/Singleton.lean) | Reduction to optimal singletons (Theorem 11.1), including the version for a class of objects. |
 | [Conjectures](DistinguishedCategories/Conjectures.lean) | Zilber's and Pink's formulations (Conjectures 12.1 and 12.2), the implication from finiteness to non-density (Lemma 12.3) and equivalence under (A5) (Theorem 12.4). |
-| [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
+| [FiniteSpan](DistinguishedCategories/FiniteSpan.lean), [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | Σ-orbits (second paper, Definition 3.1), functoriality, products, special points and the characterization by singleton components of slices (Propositions 3.2–3.5, Remark 3.6 and Lemma 3.7). |
 
 Theorem 10.7 is available as `transfer` for a class of objects and as `transfer_univ` for all objects of a very distinguished category. They package both conclusions as `Transfers.zp` and `Transfers.finite`. Use `Transfers.finite_of_lower_bounds` to omit the hypothesis on a preceding bound when the dimension or defect bound is zero.
 
@@ -88,7 +88,7 @@ Subvarieties are represented by closed irreducible subsets of the underlying sch
 
 The library works in characteristic zero throughout the theory of distinguished categories. The proof of Theorem 7.3(2) uses this assumption for generic smoothness. The positive characteristic version of that supporting result is outside the current scope.
 
-Corollary 10.9 concerns a concrete family of Shimura varieties and is outside the present scope. For the second paper, the remaining functoriality results for Σ-orbits are open.
+Corollary 10.9 concerns a concrete family of Shimura varieties and is outside the present scope.
 
 ## Development
 
