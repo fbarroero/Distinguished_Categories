@@ -24,7 +24,8 @@ variable {K : Type u} [Field K] {X Y : Scheme.{u}}
 open CategoryTheory.Limits
 open scoped TensorProduct
 
-variable (K) (L : Type u) [Field L] [Algebra K L]
+section
+variable (K) (L : Type u) [CommRing L] [Algebra K L]
 
 abbrev scalarMap := Spec.map (CommRingCat.ofHom (algebraMap K L))
 
@@ -62,6 +63,30 @@ lemma range_scalarChart :
     Scheme.Pullback.range_map]
   simp
 
+end
+
+variable (K) (L : Type u) [Field L] [Algebra K L]
+
+variable {K} {R : CommRingCat.{u}} [Algebra K R] (p : X ⟶ Spec ↧K) (i : Spec R ⟶ X)
+  (hi : i ≫ p = Spec.map (CommRingCat.ofHom (algebraMap K R)))
+
+/-- Compatibility of the affine chart with the transition to a subalgebra. -/
+lemma scalarChart_map (E : Subalgebra K L)
+    (g : pullback p (scalarMap K L) ⟶ pullback p (scalarMap K E))
+    (hf : g ≫ pullback.fst _ _ = pullback.fst _ _)
+    (hs : g ≫ pullback.snd _ _ = pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom E.val.toRingHom)) :
+    scalarChart L p i hi ≫ g =
+      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id K R) E.val).toRingHom) ≫
+        scalarChart E p i hi := by
+  apply pullback.hom_ext
+  · rw [Category.assoc, hf, scalarChart_fst, Category.assoc, scalarChart_fst,
+      ← Category.assoc, ← Spec.map_comp]
+    congr 2
+  · rw [Category.assoc, hs, ← Category.assoc, scalarChart_snd, Category.assoc, scalarChart_snd,
+      ← Spec.map_comp, ← Spec.map_comp]
+    congr 1
+
+
 /-- Compatibility of the affine chart with the transition to an intermediate field. -/
 lemma scalarChart_comp (E : IntermediateField K L)
     (g : pullback p (scalarMap K L) ⟶ pullback p (scalarMap K E))
@@ -69,14 +94,7 @@ lemma scalarChart_comp (E : IntermediateField K L)
     (hs : g ≫ pullback.snd _ _ = pullback.snd _ _ ≫ scalarMap E L) :
     scalarChart L p i hi ≫ g =
       Spec.map (CommRingCat.ofHom (tensorInclusion R E)) ≫ scalarChart E p i hi := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, hf, scalarChart_fst, Category.assoc, scalarChart_fst,
-      ← Category.assoc, ← Spec.map_comp]
-    congr 2
-  · rw [Category.assoc, hs, ← Category.assoc, scalarChart_snd, Category.assoc, scalarChart_snd,
-      scalarMap, ← Spec.map_comp, ← Spec.map_comp]
-    congr 1
-
+  exact scalarChart_map L p i hi E.toSubalgebra g hf hs
 
 /-- A closed irreducible set is determined by one chart through its generic
 point. For sufficiently many coefficients any projection to an intermediate

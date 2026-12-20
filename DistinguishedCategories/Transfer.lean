@@ -6,6 +6,7 @@ Authors: Distinguished Categories contributors
 module
 
 public import DistinguishedCategories.FieldOfDefinition
+public import DistinguishedCategories.BaseChangeAxioms
 
 /-!
 # Transfer of Zilber–Pink to arbitrary algebraically closed extensions (Theorem 10.7)
@@ -86,14 +87,12 @@ lemma transfer_tower_step (ha : WeakFinitenessOn (baseChange F E) S)
 
 end Step
 
-
 variable [IsAlgClosed L]
 
-/-- At the intermediate fields we use the distinguished category structure
-and the family hypothesis of Theorem 10.7. -/
+/-- The family hypothesis of Theorem 10.7 over intermediate fields. -/
 def TransferHypotheses : Prop :=
   ∀ (D : IntermediateField K L) [IsAlgClosed D] [FinTrdeg K D],
-    IsDistinguished (baseChange F D) ∧ WeakFinitenessOn (baseChange F D) S
+    WeakFinitenessOn (baseChange F D) S
 
 lemma exists_transfer_field (ha : TransferHypotheses F L S)
     {V : Set ((baseChange F L).obj X).left} (hv : IsSubvariety V) :
@@ -105,16 +104,13 @@ lemma exists_transfer_field (ha : TransferHypotheses F L S)
     (fun D : IntermediateField K L => Transfers F D S)
     (transfer_algebraic F _ S) (by
       intro A hA hf ih B hB ht
-      obtain ⟨hcat, hweak⟩ := ha A
-      exact transfer_tower_step F A (B.restrictScalars K) S hweak ht ih) hs
+      exact transfer_tower_step F A (B.restrictScalars K) S (ha A) ht ih) hs
   exact ⟨D, hi, hf, hp, he D hd⟩
 
-/-- Theorem 10.7, with distinguishedness of the intermediate realizations explicit.
-There is no bound on the transcendence degree of the final extension. -/
+/-- Theorem 10.7. There is no bound on the transcendence degree of the final extension. -/
 theorem transfer (ha : TransferHypotheses F L S) : Transfers F L S where
   zp {X m d} hx h V hv hm := by
     obtain ⟨D, hi, hf, hp, U, hu, he⟩ := exists_transfer_field F L S ha hv
-    have := (ha D).1
     have le := (dim_preimage_homeomorph (towerIso F D L X).hom.homeomorph V).le.trans hm
     change dim ((towerIso F D L X).hom ⁻¹' V) ≤ _ at le
     rw [← he, dim_extend _ _ hu] at le
@@ -123,7 +119,6 @@ theorem transfer (ha : TransferHypotheses F L S) : Transfers F L S where
     exact ZP.finite_extend _ _ (hp.zp hx h) hu le
   finite {X m d} hx hm hd {V} hv hle hn := by
     obtain ⟨D, hi, hf, hp, U, hu, he⟩ := exists_transfer_field F L S ha hv
-    have := (ha D).1
     have le := (dim_preimage_homeomorph (towerIso F D L X).hom.homeomorph V).le.trans hle
     change dim ((towerIso F D L X).hom ⁻¹' V) ≤ _ at le
     rw [← he, dim_extend _ _ hu] at le
@@ -131,16 +126,40 @@ theorem transfer (ha : TransferHypotheses F L S) : Transfers F L S where
     rw [← he, boundedOptimal_extend _ _ hu]
     exact (hp.finite hx hm hd hu le (not_defined_tower F D L hn he)).image _
 
+section LowerBounds
+
+variable {F L S}
+
+/-- Theorem 10.7(2) with the hypotheses at negative bounds omitted.
+If the defect bound is zero, every eligible subvariety is special and
+therefore descends. Only the smaller dimension bound is needed. -/
+theorem Transfers.finite_of_lower_bounds (h : Transfers F L S) {m d : ℕ} (hx : X ∈ S)
+    (hm : 0 < m → ∀ Y ∈ S, ZP F Y (m - 1) d)
+    (hd : 0 < d → ∀ Y ∈ S, ZP F Y m (d - 1)) {V : Set ((baseChange F L).obj X).left}
+    (hv : IsSubvariety V) (hle : dim V ≤ m) (hn : ¬ DefinedOver F L V) :
+    (boundedOptimal (baseChange F L) V d).Finite := by
+  have : CharZero L := charZero_of_injective_ringHom (algebraMap K L).injective
+  by_cases hm' : 0 < m
+  · by_cases hd' : 0 < d
+    · exact h.finite hx (hm hm') (hd hd') hv hle hn
+    obtain rfl : d = 0 := by omega
+    obtain ⟨T, ht, hne, hT⟩ := closed_subset_for_defined F L hv hn
+    have hz := h.zp hx (hm hm')
+    refine (hz.finite_on_proper_closed hv (by omega) ht hne).subset fun W hw => ?_
+    have hs := ((mem_boundedOptimal_zero_iff hv).mp hw).1.1
+    obtain ⟨U, hu, he⟩ := (isSpecial_baseChange_iff F L).mp hs
+    exact ⟨hw, hT W hw.1.subset ⟨U, hu.isSubvariety, he⟩⟩
+  obtain rfl : m = 0 := by omega
+  exact zp_zero _ _ _ _ hv hle
+
+end LowerBounds
 
 /-- For the class of all objects, (A5) at intermediate fields is supplied by
-Definition 9.1. The compatibility of (A1)–(A4) with field extension is a
-separate geometric input. -/
-theorem transfer_univ [IsVeryDistinguished F]
-    (h : ∀ (D : IntermediateField K L) [IsAlgClosed D] [FinTrdeg K D],
-      IsDistinguished (baseChange F D)) : Transfers F L Set.univ := by
+Definition 9.1. -/
+theorem transfer_univ [IsVeryDistinguished F] : Transfers F L Set.univ := by
   apply transfer
   intro D hi hf
   have := IsVeryDistinguished.weakFiniteness (F := F) D
-  exact ⟨h D, weakFinitenessOn_univ _⟩
+  exact weakFinitenessOn_univ _
 
 end DistinguishedCategories

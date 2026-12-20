@@ -29,7 +29,7 @@ open scoped TensorProduct
 variable (K) (L : Type u) [Field L]
 
 /-- Noether normalization remains finite and injective after tensoring with a field. -/
-lemma ring_dimension_baseChange [Algebra K L] (A : Type u) [CommRing A] [IsDomain A]
+lemma ring_dimension_baseChange [Algebra K L] (A : Type u) [CommRing A] [Nontrivial A]
     [Algebra K A] [Algebra.FiniteType K A] :
     ringKrullDim (L ⊗[K] A) = ringKrullDim A := by
   obtain ⟨n, f, hf, hi⟩ := exists_integral_inj_algHom_of_fg K A
@@ -77,7 +77,7 @@ lemma irreducible_extension [IsAlgClosed K] [IrreducibleSpace X]
   apply (irreducibleSpace_def _).mpr
   exact extension_irreducible p e ⟨isClosed_univ, IrreducibleSpace.isIrreducible_univ _⟩
 
-lemma dim_affine_extension {R : CommRingCat.{u}} [IsDomain R]
+lemma dim_affine_extension {R : CommRingCat.{u}} [Nontrivial R]
     (p : Spec R ⟶ Spec ↧K) [LocallyOfFiniteType p] (e : Spec ↧L ⟶ Spec ↧K) :
     dim (Set.univ : Set ↥(pullback p e : Scheme.{u})) = dim (Set.univ : Set (Spec R)) := by
   obtain ⟨φ, rfl⟩ := Spec.map_surjective p
@@ -95,20 +95,30 @@ lemma dim_affine_extension {R : CommRingCat.{u}} [IsDomain R]
     PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _
   rw [he, he, ring_dimension_baseChange]
 
-lemma dim_integral_extension [IsAlgClosed K] [AlgebraicGeometry.IsIntegral X]
-    (p : X ⟶ Spec ↧K) [LocallyOfFiniteType p] (e : Spec ↧L ⟶ Spec ↧K) :
+/-- The irreducible source may have nilpotents. Noether normalization
+on an affine chart compares the dimensions even in this case. -/
+lemma dim_irreducible_extension [IrreducibleSpace X] (p : X ⟶ Spec ↧K)
+    [LocallyOfFiniteType p] (e : Spec ↧L ⟶ Spec ↧K)
+    [IrreducibleSpace ↥(pullback p e : Scheme.{u})] :
     dim (Set.univ : Set ↥(pullback p e : Scheme.{u})) = dim (Set.univ : Set X) := by
   obtain ⟨R, i, hi, ⟨x, _⟩, _⟩ := Scheme.exists_affine_mem_range_and_range_subset
     (show genericPoint X ∈ ⊤ from trivial)
   have : Nonempty (Spec R) := ⟨x⟩
-  have : AlgebraicGeometry.IsIntegral (Spec R) := isIntegral_of_isOpenImmersion i
-  have : IsDomain R := (affine_isIntegral_iff R).mp inferInstance
+  have : IrreducibleSpace (Spec R) := i.isOpenEmbedding.irreducibleSpace
+  have : Nontrivial R := PrimeSpectrum.nonempty_iff_nontrivial.mp ⟨x⟩
   let j := pullback.map (i ≫ p) e p e i (𝟙 _) (𝟙 _) (by simp) (by simp)
-  have := irreducible_extension p e
-  have := irreducible_extension (i ≫ p) e
+  have : Nonempty ↥(pullback (i ≫ p) e : Scheme.{u}) :=
+    ⟨(extension_surjective (i ≫ p) e x).choose⟩
+  have : IrreducibleSpace ↥(pullback (i ≫ p) e : Scheme.{u}) :=
+    j.isOpenEmbedding.irreducibleSpace
   exact (dim_open_immersion (pullback.snd p e) j).symm.trans
     ((dim_affine_extension (i ≫ p) e).trans (dim_open_immersion p i))
 
+lemma dim_integral_extension [IsAlgClosed K] [AlgebraicGeometry.IsIntegral X]
+    (p : X ⟶ Spec ↧K) [LocallyOfFiniteType p] (e : Spec ↧L ⟶ Spec ↧K) :
+    dim (Set.univ : Set ↥(pullback p e : Scheme.{u})) = dim (Set.univ : Set X) := by
+  have := irreducible_extension p e
+  exact dim_irreducible_extension p e
 
 lemma dim_range_of_embedding (f : X ⟶ Y) [IsPreimmersion f] :
     dim (Set.range f) = dim (Set.univ : Set X) := by

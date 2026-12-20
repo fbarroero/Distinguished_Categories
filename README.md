@@ -52,6 +52,8 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [Uniform](DistinguishedCategories/Uniform.lean), [Relative](DistinguishedCategories/Relative.lean), [Defect](DistinguishedCategories/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
 | [Smooth](DistinguishedCategories/Smooth.lean), [Optimal](DistinguishedCategories/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
 | [WeakFiniteness](DistinguishedCategories/WeakFiniteness.lean) | Weak finiteness (A5), refinement to families with irreducible fibers, base change and very distinguished categories (Definition 9.1). |
+| [ReducedExtension](DistinguishedCategories/ReducedExtension.lean), [ClosedFibers](DistinguishedCategories/ClosedFibers.lean), [FiberIrreducibility](DistinguishedCategories/FiberIrreducibility.lean), [FiberExtension](DistinguishedCategories/FiberExtension.lean) | Reducedness of varieties, irreducibility of fibers and their dimensions under extension of the ground field. |
+| [BaseChangeAxioms](DistinguishedCategories/BaseChangeAxioms.lean) | `baseChange_distinguished` proves that (A1)–(A4) hold after every algebraically closed extension. |
 | [Subvariety](DistinguishedCategories/Subvariety.lean), [SubvarietySmooth](DistinguishedCategories/SubvarietySmooth.lean) | Strict dimension inequalities, finite covers by subvarieties, integral scheme structures and smooth restrictions (Lemma 10.3). |
 | [ZilberPink](DistinguishedCategories/ZilberPink.lean), [FiniteFibers](DistinguishedCategories/FiniteFibers.lean) | `ZP F X m d` (Definition 10.1), the component criterion for optimal subvarieties, pullback under finite-fiber morphisms and equivalence in the surjective case (Lemmas 10.5–10.6). |
 | [Descent](DistinguishedCategories/Descent.lean), [BaseChange](DistinguishedCategories/BaseChange.lean), [BaseChangeDimension](DistinguishedCategories/BaseChangeDimension.lean) | Dimension bound for the closure of a projection (Lemma 10.2), preservation of irreducibility and dimension, and characterization of special subvarieties after field extension. |
@@ -60,11 +62,13 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [TranscendenceOne](DistinguishedCategories/TranscendenceOne.lean) | `zp_extension_one` and `finite_extension_one` prove parts (1) and (2) of Theorem 10.7 when the extension has transcendence degree at most one. |
 | [Tower](DistinguishedCategories/Tower.lean), [FieldTower](DistinguishedCategories/FieldTower.lean) | Comparison of direct and iterated base change, and induction by adjoining one element at a time. |
 | [Coefficients](DistinguishedCategories/Coefficients.lean), [AffineExtension](DistinguishedCategories/AffineExtension.lean), [FieldOfDefinition](DistinguishedCategories/FieldOfDefinition.lean) | Descent to an intermediate field containing finitely many coefficients. |
-| [Transfer](DistinguishedCategories/Transfer.lean) | Both conclusions of Theorem 10.7 over arbitrary algebraically closed extensions, assuming distinguishedness and the family condition at intermediate fields of finite transcendence degree. |
+| [Transfer](DistinguishedCategories/Transfer.lean) | Both conclusions of Theorem 10.7 over arbitrary algebraically closed extensions, assuming the family condition at intermediate algebraically closed fields of finite transcendence degree. |
 | [ZeroDefect](DistinguishedCategories/ZeroDefect.lean) | Optimal enlargements, maximal special subvarieties and descent of defect-zero Zilber–Pink under surjective morphisms (Lemma 10.8). |
 | [Singleton](DistinguishedCategories/Singleton.lean) | Reduction to optimal singletons (Theorem 11.1), including the version for a class of objects. |
 | [Conjectures](DistinguishedCategories/Conjectures.lean) | Zilber's and Pink's formulations (Conjectures 12.1 and 12.2), the implication from finiteness to non-density (Lemma 12.3) and equivalence under (A5) (Theorem 12.4). |
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
+
+Theorem 10.7 is available as `transfer` for a class of objects and as `transfer_univ` for all objects of a very distinguished category. They package both conclusions as `Transfers.zp` and `Transfers.finite`. Use `Transfers.finite_of_lower_bounds` to omit the hypothesis on a preceding bound when the dimension or defect bound is zero.
 
 Theorem 12.4 is available as `zilber_iff_pink` for fixed bounds and as `zilberConjecture_iff_pinkConjecture` for all bounds. These prove equivalence of the conjectures. Both formulations remain propositions to be established in individual categories. The locus in Pink's formulation uses an integer codimension bound so that a subvariety of defect zero gives the empty locus.
 
@@ -82,7 +86,7 @@ Subvarieties are represented by closed irreducible subsets of the underlying sch
 
 The library works in characteristic zero throughout the theory of distinguished categories. The proof of Theorem 7.3(2) uses this assumption for generic smoothness. The positive characteristic version of that supporting result is outside the current scope.
 
-In Theorem 10.7, `transfer` packages the two conclusions as `Transfers.zp` and `Transfers.finite`. For the class of all objects, `transfer_univ` uses `IsVeryDistinguished` for (A5). It still requires a proof that the realizations over intermediate fields satisfy (A1)–(A4). The remaining functoriality results for Σ-orbits are also open.
+Corollary 10.9 concerns a concrete family of Shimura varieties and is outside the present scope. For the second paper, the remaining functoriality results for Σ-orbits are open.
 
 ## Development
 
