@@ -48,6 +48,7 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [Intersection](DistinguishedCategories/Intersection.lean), [Closure](DistinguishedCategories/Closure.lean) | Images, components of intersections, and the smallest special and weakly special subvarieties containing a given subvariety. |
 | [Trdeg](DistinguishedCategories/Trdeg.lean), [PointDimension](DistinguishedCategories/PointDimension.lean), [Dimension](DistinguishedCategories/Dimension.lean) | Krull dimension via transcendence degree and the dimension formula for points of fibers. |
 | [Altitude](DistinguishedCategories/Altitude.lean), [FiberLowerBound](DistinguishedCategories/FiberLowerBound.lean) | Codimension and the lower bound for dimensions of fiber components (Theorem 7.3(1)). |
+| [GenericSmooth](DistinguishedCategories/GenericSmooth.lean), [FiberDimension](DistinguishedCategories/FiberDimension.lean) | Generic smoothness and the expected fiber dimension over a dense open in characteristic zero (Theorem 7.3(2)). |
 | [Uniform](DistinguishedCategories/Uniform.lean), [Relative](DistinguishedCategories/Relative.lean), [Defect](DistinguishedCategories/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
 | [Smooth](DistinguishedCategories/Smooth.lean), [Optimal](DistinguishedCategories/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
@@ -63,7 +64,7 @@ Subvarieties are represented by closed irreducible subsets of the underlying sch
 
 ### Remaining work
 
-Theorem 7.3(2) of the first paper remains open in this formalization. It asserts that a dominant morphism has fibers of the expected dimension over a dense open subset of the target contained in its image. The proofs of the defect condition and the results in §8 use point dimensions and the distinguished category axioms directly and do not depend on this missing result.
+The library works in characteristic zero throughout the theory of distinguished categories. The proof of Theorem 7.3(2) uses this assumption for generic smoothness. The positive characteristic version of that supporting result is outside the current scope.
 
 Later goals include the remaining functoriality results for Σ-orbits. Weak finiteness (A5) will be a separate hypothesis.
 

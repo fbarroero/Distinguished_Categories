@@ -6,7 +6,7 @@ Authors: Distinguished Categories contributors
 module
 
 public import DistinguishedCategories.Basic
-public import DistinguishedCategories.FiberLowerBound
+public import DistinguishedCategories.FiberDimension
 public import DistinguishedCategories.Optimal
 public import DistinguishedCategories.SigmaOrbit
 public import DistinguishedCategories.Special
