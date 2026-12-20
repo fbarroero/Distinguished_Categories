@@ -1,6 +1,8 @@
 name = "Distinguished_Categories"
 version = "0.1.0"
-keywords = ["math"]
+description = "A Lean formalization of distinguished categories in the sense of Barroero and Dill"
+license = "Apache-2.0"
+keywords = ["math", "algebraic-geometry", "category-theory"]
 defaultTargets = ["DistinguishedCategories"]
 
 [leanOptions]

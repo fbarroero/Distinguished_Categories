@@ -1,1 +1,12 @@
-import DistinguishedCategories.Basic
+/-
+Copyright (c) 2026 Distinguished Categories contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Distinguished Categories contributors
+-/
+module
+
+public import DistinguishedCategories.Basic
+public import DistinguishedCategories.SigmaOrbit
+public import DistinguishedCategories.Special
+
+/-! # Distinguished categories -/

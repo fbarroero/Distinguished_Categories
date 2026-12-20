@@ -1,13 +1,68 @@
-# Distinguished_Categories
+# Distinguished categories
 
-## GitHub configuration
+This Lean 4 project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in two papers.
 
-To set up your new GitHub repository, follow these steps:
+1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6.
+2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
+The current focus is on definitions and results that hold in an arbitrary distinguished category. Concrete examples and their arithmetic applications are outside the present scope.
 
-After following the steps above, you can remove this section from the README file.
+## Build
+
+Install [elan](https://github.com/leanprover/elan), then run these commands from the repository root.
+
+```sh
+lake exe cache get
+lake build
+```
+
+[Mathlib](https://github.com/leanprover-community/mathlib4) is the only direct Lean dependency. The repository pins Lean in [`lean-toolchain`](lean-toolchain) and the resolved dependencies in [`lake-manifest.json`](lake-manifest.json).
+
+## Using the library
+
+```lean
+import DistinguishedCategories
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry DistinguishedCategories
+
+universe u v w
+
+variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
+  {C : Type w} [Category.{v} C] [HasBinaryProducts C] [HasTerminal C]
+  (F : C ⥤ Over (Spec ↧K)) [IsDistinguished F]
+
+example {X : C} {S : Set (F.obj X).left} (h : IsSpecial F S) :
+    IsWeaklySpecial F S :=
+  h.isWeaklySpecial
+```
+
+The objects and arrows of `C` are the distinguished varieties and distinguished morphisms. The functor `F` realizes them over an algebraically closed field `K` of characteristic zero. The underlying scheme of `X` is `(F.obj X).left`, and its structure morphism is `(F.obj X).hom`. The variety hypotheses make these schemes integral, separated and of finite type over `K`.
+
+## Formalization guide
+
+| Module | Definitions and results |
+| --- | --- |
+| [Basic](DistinguishedCategories/Basic.lean) | `IsDistinguished` (Definition 2.1 in both papers), rational points and their maps, finite fibers and the factorization in (A4). |
+| [Special](DistinguishedCategories/Special.lean) | Special subvarieties, special points and weakly special subvarieties. Special implies weakly special (first paper, Lemma 6.5). Finite-fiber presentations, point sources and the refined fiber product cover (second paper, Lemmas 2.3–2.4). |
+| [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
+
+### How the axioms are represented
+
+- **(A1)** Mathlib supplies the universal property through `HasBinaryProducts C`. The functor preserves binary products in the category of schemes over `Spec K`.
+- **(A2)** `fiberProductLocus` is the underlying set of the scheme equalizer inside the product. Reduction preserves this set. A finite family of distinguished images covers it exactly, and the family may be empty.
+- **(A3)** The structure morphism of the image of the terminal object is an isomorphism.
+- **(A4)** Each distinguished morphism has closed image and a factorization as in diagram (2.1) of the first paper. We distinguish finite morphisms from morphisms with finite fibers. We use the Krull dimensions of the irreducible scheme fibers of the middle map.
+
+Subvarieties are represented by closed irreducible subsets of the underlying scheme. `Point F X` uses closed points, which Mathlib identifies with rational points via `AlgebraicGeometry.pointEquivClosedPoint`.
+
+Further goals include the intersection lemmas, special and weakly special closures, defects, optimality and the remaining functoriality results for Σ-orbits. Weak finiteness (A5) will be a separate hypothesis.
+
+## Development
+
+Add new modules to [`DistinguishedCategories.lean`](DistinguishedCategories.lean) and cite the relevant paper and statement number in their documentation. Run `lake build` before submitting a change.
+
+GitHub Actions checks the build on pushes and pull requests. To publish API documentation, select GitHub Actions as the Pages source and set the repository variable `DEPLOY_DOCS` to `true`. Documentation deployment then runs on pushes to the default branch.
+
+## License
+
+[Apache License 2.0](LICENSE).
