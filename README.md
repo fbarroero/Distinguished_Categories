@@ -2,7 +2,7 @@
 
 This Lean 4 project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in two papers.
 
-1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–9.
+1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–10.
 2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
 
 The current focus is on definitions and results that hold in an arbitrary distinguished category. Concrete examples and their arithmetic applications are outside the present scope.
@@ -52,6 +52,8 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [Uniform](DistinguishedCategories/Uniform.lean), [Relative](DistinguishedCategories/Relative.lean), [Defect](DistinguishedCategories/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
 | [Smooth](DistinguishedCategories/Smooth.lean), [Optimal](DistinguishedCategories/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
 | [WeakFiniteness](DistinguishedCategories/WeakFiniteness.lean) | Weak finiteness (A5), refinement to families with irreducible fibers, base change and very distinguished categories (Definition 9.1). |
+| [Subvariety](DistinguishedCategories/Subvariety.lean), [SubvarietySmooth](DistinguishedCategories/SubvarietySmooth.lean) | Strict dimension inequalities, finite covers by subvarieties, integral scheme structures and smooth restrictions (Lemma 10.3). |
+| [ZilberPink](DistinguishedCategories/ZilberPink.lean), [FiniteFibers](DistinguishedCategories/FiniteFibers.lean) | `ZP F X m d` (Definition 10.1), the component criterion for optimal subvarieties, pullback under finite-fiber morphisms and equivalence in the surjective case (Lemmas 10.5–10.6). |
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
 
 ### How the axioms are represented

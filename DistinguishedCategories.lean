@@ -7,6 +7,7 @@ module
 
 public import DistinguishedCategories.Basic
 public import DistinguishedCategories.FiberDimension
+public import DistinguishedCategories.FiniteFibers
 public import DistinguishedCategories.Optimal
 public import DistinguishedCategories.SigmaOrbit
 public import DistinguishedCategories.Special
