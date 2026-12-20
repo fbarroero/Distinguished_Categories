@@ -83,7 +83,8 @@ theorem zp_of_finite_special (h : {S : Set (F.obj X).left | IsSpecial F S}.Finit
   apply finite_of_finite_specialClosures hv
   exact h.subset (Set.image_subset_iff.mpr fun _ hw => hw.1.subvariety.specialClosure F)
 
-theorem zp_zero (F : C ⥤ Over (Spec ↧K)) [IsDistinguished F] (X : C) (d : ℕ) :
+omit [IsAlgClosed K] [CharZero K] [HasBinaryProducts C] [HasTerminal C] [IsDistinguished F] in
+theorem zp_zero (F : C ⥤ Over (Spec ↧K)) (X : C) [LocallyOfFiniteType (F.obj X).hom] (d : ℕ) :
     ZP F X 0 d := by
   intro V hv he
   refine (Set.finite_singleton V).subset fun W hw => ?_

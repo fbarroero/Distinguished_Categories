@@ -56,6 +56,8 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [ZilberPink](DistinguishedCategories/ZilberPink.lean), [FiniteFibers](DistinguishedCategories/FiniteFibers.lean) | `ZP F X m d` (Definition 10.1), the component criterion for optimal subvarieties, pullback under finite-fiber morphisms and equivalence in the surjective case (Lemmas 10.5–10.6). |
 | [Descent](DistinguishedCategories/Descent.lean), [BaseChange](DistinguishedCategories/BaseChange.lean), [BaseChangeDimension](DistinguishedCategories/BaseChangeDimension.lean) | Dimension bound for the closure of a projection (Lemma 10.2), preservation of irreducibility and dimension, and characterization of special subvarieties after field extension. |
 | [OptimalDescent](DistinguishedCategories/OptimalDescent.lean) | Extension and descent of optimal subvarieties with unchanged defect (Lemma 10.4). |
+| [OptimalFiber](DistinguishedCategories/OptimalFiber.lean), [PositiveDimension](DistinguishedCategories/PositiveDimension.lean) | The finiteness argument in Theorem 10.7 for positive-dimensional optimal subvarieties, including the restriction to a class of objects. |
+| [TranscendenceOne](DistinguishedCategories/TranscendenceOne.lean) | `zp_extension_one` and `finite_extension_one` prove parts (1) and (2) of Theorem 10.7 when the extension has transcendence degree at most one. |
 | [ZeroDefect](DistinguishedCategories/ZeroDefect.lean) | Optimal enlargements, maximal special subvarieties and descent of defect-zero Zilber–Pink under surjective morphisms (Lemma 10.8). |
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
 
@@ -73,7 +75,7 @@ Subvarieties are represented by closed irreducible subsets of the underlying sch
 
 The library works in characteristic zero throughout the theory of distinguished categories. The proof of Theorem 7.3(2) uses this assumption for generic smoothness. The positive characteristic version of that supporting result is outside the current scope.
 
-Lemma 10.4 handles subvarieties defined over the original field. Theorem 10.7 also concerns subvarieties that first appear over the extension. Later goals include this transfer theorem, preservation of (A1)–(A4) by base change and the remaining functoriality results for Σ-orbits.
+The transcendence degree one step of Theorem 10.7 uses `WeakFinitenessOn F S` over the original field. For the full theorem, it remains to iterate this step through intermediate algebraically closed fields, compare successive base changes, and descend an arbitrary subvariety to a field of finite transcendence degree. The general preservation of (A1)–(A4) by base change and the remaining functoriality results for Σ-orbits are also open in the library.
 
 ## Development
 
