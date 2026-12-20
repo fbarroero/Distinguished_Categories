@@ -2,7 +2,7 @@
 
 This Lean 4 project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in two papers.
 
-1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6.
+1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–8.
 2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
 
 The current focus is on definitions and results that hold in an arbitrary distinguished category. Concrete examples and their arithmetic applications are outside the present scope.
@@ -44,6 +44,12 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | --- | --- |
 | [Basic](DistinguishedCategories/Basic.lean) | `IsDistinguished` (Definition 2.1 in both papers), rational points and their maps, finite fibers and the factorization in (A4). |
 | [Special](DistinguishedCategories/Special.lean) | Special subvarieties, special points and weakly special subvarieties. Special implies weakly special (first paper, Lemma 6.5). Finite-fiber presentations, point sources and the refined fiber product cover (second paper, Lemmas 2.3–2.4). |
+| [Products](DistinguishedCategories/Products.lean), [FiberImage](DistinguishedCategories/FiberImage.lean) | Closed fiber images and presentations by irreducible fibers (Lemmas 6.2 and 6.6). |
+| [Intersection](DistinguishedCategories/Intersection.lean), [Closure](DistinguishedCategories/Closure.lean) | Images, components of intersections, and the smallest special and weakly special subvarieties containing a given subvariety. |
+| [Trdeg](DistinguishedCategories/Trdeg.lean), [PointDimension](DistinguishedCategories/PointDimension.lean), [Dimension](DistinguishedCategories/Dimension.lean) | Krull dimension via transcendence degree and the dimension formula for points of fibers. |
+| [Altitude](DistinguishedCategories/Altitude.lean), [FiberLowerBound](DistinguishedCategories/FiberLowerBound.lean) | Codimension and the lower bound for dimensions of fiber components (Theorem 7.3(1)). |
+| [Uniform](DistinguishedCategories/Uniform.lean), [Relative](DistinguishedCategories/Relative.lean), [Defect](DistinguishedCategories/Defect.lean) | Uniform fiber dimensions (Lemmas 7.4–7.6) and the defect condition (Theorem 7.2). |
+| [Smooth](DistinguishedCategories/Smooth.lean), [Optimal](DistinguishedCategories/Optimal.lean) | Optimality, weak optimality, and behavior under distinguished morphisms (Definition 8.1, Proposition 8.2 and Lemma 8.3). |
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
 
 ### How the axioms are represented
@@ -55,7 +61,11 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 
 Subvarieties are represented by closed irreducible subsets of the underlying scheme. `Point F X` uses closed points, which Mathlib identifies with rational points via `AlgebraicGeometry.pointEquivClosedPoint`.
 
-Further goals include the intersection lemmas, special and weakly special closures, defects, optimality and the remaining functoriality results for Σ-orbits. Weak finiteness (A5) will be a separate hypothesis.
+### Remaining work
+
+Theorem 7.3(2) of the first paper remains open in this formalization. It asserts that a dominant morphism has fibers of the expected dimension over a dense open subset of the target contained in its image. The proofs of the defect condition and the results in §8 use point dimensions and the distinguished category axioms directly and do not depend on this missing result.
+
+Later goals include the remaining functoriality results for Σ-orbits. Weak finiteness (A5) will be a separate hypothesis.
 
 ## Development
 
