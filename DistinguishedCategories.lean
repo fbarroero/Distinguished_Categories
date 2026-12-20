@@ -14,6 +14,7 @@ public import DistinguishedCategories.OptimalDescent
 public import DistinguishedCategories.SigmaOrbit
 public import DistinguishedCategories.Special
 public import DistinguishedCategories.TranscendenceOne
+public import DistinguishedCategories.Transfer
 public import DistinguishedCategories.WeakFiniteness
 public import DistinguishedCategories.ZeroDefect
 
