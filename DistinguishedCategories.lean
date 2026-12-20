@@ -6,6 +6,7 @@ Authors: Distinguished Categories contributors
 module
 
 public import DistinguishedCategories.Basic
+public import DistinguishedCategories.Conjectures
 public import DistinguishedCategories.FiberDimension
 public import DistinguishedCategories.FiniteFibers
 public import DistinguishedCategories.Optimal

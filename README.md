@@ -2,7 +2,7 @@
 
 This Lean 4 project formalizes the general theory of distinguished categories developed by Fabrizio Barroero and Gabriel Andreas Dill in two papers.
 
-1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–10.
+1. [Distinguished categories and the Zilber–Pink conjecture](https://arxiv.org/abs/2103.07422), especially §§2 and 6–12.
 2. [Hecke orbits and the Mordell–Lang conjecture in distinguished categories](https://arxiv.org/abs/2401.11193), especially §§2 and 3.
 
 The current focus is on definitions and results that hold in an arbitrary distinguished category. Concrete examples and their arithmetic applications are outside the present scope.
@@ -59,6 +59,10 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [OptimalFiber](DistinguishedCategories/OptimalFiber.lean), [PositiveDimension](DistinguishedCategories/PositiveDimension.lean) | The finiteness argument in Theorem 10.7 for positive-dimensional optimal subvarieties, including the restriction to a class of objects. |
 | [TranscendenceOne](DistinguishedCategories/TranscendenceOne.lean) | `zp_extension_one` and `finite_extension_one` prove parts (1) and (2) of Theorem 10.7 when the extension has transcendence degree at most one. |
 | [ZeroDefect](DistinguishedCategories/ZeroDefect.lean) | Optimal enlargements, maximal special subvarieties and descent of defect-zero Zilber–Pink under surjective morphisms (Lemma 10.8). |
+| [Singleton](DistinguishedCategories/Singleton.lean) | Reduction to optimal singletons (Theorem 11.1), including the version for a class of objects. |
+| [Conjectures](DistinguishedCategories/Conjectures.lean) | Zilber's and Pink's formulations (Conjectures 12.1 and 12.2), the implication from finiteness to non-density (Lemma 12.3) and equivalence under (A5) (Theorem 12.4). |
+
+Theorem 12.4 is available as `zilber_iff_pink` for fixed bounds and as `zilberConjecture_iff_pinkConjecture` for all bounds. These prove equivalence of the conjectures. Both formulations remain propositions to be established in individual categories. The locus in Pink's formulation uses an integer codimension bound so that a subvariety of defect zero gives the empty locus.
 | [SigmaOrbit](DistinguishedCategories/SigmaOrbit.lean) | `sigmaOrbit` (second paper, Definition 3.1), membership of the starting point, forward functoriality and one inclusion in Proposition 3.3. |
 
 ### How the axioms are represented
