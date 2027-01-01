@@ -52,6 +52,7 @@ The objects and arrows of `C` are the distinguished varieties and distinguished 
 | [BaseChange](DistinguishedCategories/BaseChange/) | Extension of the ground field, descent and preservation of the axioms. |
 | [ZilberPink](DistinguishedCategories/ZilberPink/) | Finiteness statements, reductions and equivalent forms of the conjecture. |
 | [Transfer](DistinguishedCategories/Transfer/) | Fields of definition and transfer of Zilber–Pink along field extensions. |
+| [Uniform](DistinguishedCategories/Uniform/) | Gabriel Dill adapted the uniform Zilber–Pink results from the OpenAI paper *Effective Zilber–Pink for mixed Shimura varieties* to distinguished categories. |
 | [Sigma](DistinguishedCategories/Sigma/) | Finite spans, Σ-orbits and Σ-special subvarieties. |
 | [MordellLang](DistinguishedCategories/MordellLang/) | Mordell–Lang, Σ-optimality and finiteness. |
 

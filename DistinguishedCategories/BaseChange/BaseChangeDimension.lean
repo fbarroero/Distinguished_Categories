@@ -50,9 +50,9 @@ lemma irreducible_extension [IsAlgClosed K] [IrreducibleSpace X]
   apply (irreducibleSpace_def _).mpr
   exact extension_irreducible p e ⟨isClosed_univ, IrreducibleSpace.isIrreducible_univ _⟩
 
-lemma dim_affine_extension {R : CommRingCat.{u}} [Nontrivial R]
+lemma krullDim_affine_extension {R : CommRingCat.{u}} [Nontrivial R]
     (p : Spec R ⟶ Spec ↧K) [LocallyOfFiniteType p] (e : Spec ↧L ⟶ Spec ↧K) :
-    dim (Set.univ : Set ↥(pullback p e : Scheme.{u})) = dim (Set.univ : Set (Spec R)) := by
+    topologicalKrullDim ↥(pullback p e : Scheme.{u}) = topologicalKrullDim (Spec R) := by
   obtain ⟨φ, rfl⟩ := Spec.map_surjective p
   obtain ⟨ψ, rfl⟩ := Spec.map_surjective e
   let _ := φ.hom.toAlgebra
@@ -60,13 +60,18 @@ lemma dim_affine_extension {R : CommRingCat.{u}} [Nontrivial R]
   have : Algebra.FiniteType K R := (HasRingHomProperty.Spec_iff
     (P := @LocallyOfFiniteType)).mp (inferInstance : LocallyOfFiniteType (Spec.map φ))
   let i := pullbackSymmetry (Spec.map φ) (Spec.map ψ) ≪≫ pullbackSpecIso K L R
-  rw [dim_univ_of_homeomorph i.hom.homeomorph]
-  unfold dim
-  rw [IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph,
-    IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph]
+  rw [IsHomeomorph.topologicalKrullDim_eq _ i.hom.homeomorph.isHomeomorph]
   have he (S : Type u) [CommRing S] : topologicalKrullDim (Spec ↧S) = ringKrullDim S :=
     PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _
   rw [he, he, ring_dimension_baseChange]
+
+lemma dim_affine_extension {R : CommRingCat.{u}} [Nontrivial R]
+    (p : Spec R ⟶ Spec ↧K) [LocallyOfFiniteType p] (e : Spec ↧L ⟶ Spec ↧K) :
+    dim (Set.univ : Set ↥(pullback p e : Scheme.{u})) = dim (Set.univ : Set (Spec R)) := by
+  unfold dim
+  rw [IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph,
+    IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph,
+    krullDim_affine_extension]
 
 /-- The irreducible source may have nilpotents. Noether normalization
 on an affine chart compares the dimensions even in this case. -/

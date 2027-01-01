@@ -22,6 +22,7 @@ public import DistinguishedCategories.Sigma.SigmaProduct
 public import DistinguishedCategories.Sigma.SigmaSpecial
 public import DistinguishedCategories.Transfer.TranscendenceOne
 public import DistinguishedCategories.Transfer.Transfer
+public import DistinguishedCategories.Uniform.Complex
 public import DistinguishedCategories.ZilberPink.Conjectures
 public import DistinguishedCategories.ZilberPink.FiniteFibers
 public import DistinguishedCategories.ZilberPink.OptimalDescent
@@ -30,6 +31,6 @@ public import DistinguishedCategories.ZilberPink.ZeroDefect
 /-!
 # Distinguished categories
 
-Import this module to use the whole library, including the axioms, the Zilber–Pink results and
-the results on Σ-orbits and Mordell–Lang.
+Import this module to use the whole library, including the axioms, Zilber–Pink,
+uniform recovery in families, Σ-orbits and Mordell–Lang.
 -/
